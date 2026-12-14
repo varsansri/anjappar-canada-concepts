@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Anjappar Chettinad Canada · Option 5, Tanjore Gold (design concept)</title>
+<meta name="description" content="Design concept for Anjappar Chettinad Canada: order Chettinad food for pickup or delivery in the GTA, and shop Chettinad masalas, pickles and sweets shipped across Canada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Catamaran:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/concept.css">
+<link rel="stylesheet" href="../shared/home.css">
+<link rel="stylesheet" href="../shared/cart.css">
+<style>
+:root {
+  --bg: #140a06; --surface: #22120a; --ink: #f4e4c1; --muted: #d2b98d;
+  --accent: #d9a83f; --accent-ink: #1b0c05; --accent-hover: #ecbf58; --focus: #f2cf7c;
+  --gold: #e6b955; --ruby: #9e1b22; --emerald: #13563c; --lapis: #233f8f;
+  --card-bg: #1d0f08; --card-ink: #f4e4c1; --card-muted: #d2b98d; --price: #ecc366; --heat: #e0533a;
+  --radius: 10px; --btn-radius: 6px; --gap: 22px; --sec-gap: 76px; --margin: 24px;
+  --font-display: 'Rozha One', Georgia, serif; --display-weight: 400; --display-track: 0;
+  --font-text: 'Catamaran', system-ui, sans-serif;
+  --bar-bg: #0d0603; --bar-ink: #f4e4c1; --service-bg: #3b0a0e; --service-ink: #f7e6c4;
+  --field-line: rgba(217,168,63,.7); --field-bg: rgba(0,0,0,.3); --placeholder: #cdb48a; --tab-line: rgba(217,168,63,.75);
+  --story-bg: #0f3d2c; --story-ink: #f6e9cc; --form-bg: #1d0f08; --form-ink: #f4e4c1;
+  --foot-bg: #0b0503; --foot-ink: #f4e4c1; --flag-bg: var(--ruby); --flag-ink: #fbe7c0; --ctrl-bg: rgba(217,168,63,.2);
+  --done-bg: rgba(217,168,63,.18); --alt-hover: rgba(217,168,63,.14); --open: #6fd08f;
+  --beads: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='22'%3E%3Crect width='32' height='22' fill='%23140a06'/%3E%3Crect y='1' width='32' height='1.5' fill='%23d9a83f'/%3E%3Crect y='19.5' width='32' height='1.5' fill='%23d9a83f'/%3E%3Ccircle cx='8' cy='11' r='4.2' fill='%23d9a83f'/%3E%3Ccircle cx='8' cy='11' r='1.8' fill='%239e1b22'/%3E%3Cpath d='M24 5.5l5.5 5.5-5.5 5.5-5.5-5.5z' fill='%23d9a83f'/%3E%3Cpath d='M24 8.5l2.5 2.5-2.5 2.5-2.5-2.5z' fill='%2313563c'/%3E%3C/svg%3E");
+  --flourish: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='16'%3E%3Cg fill='none' stroke='%23d9a83f' stroke-width='1.6'%3E%3Cpath d='M2 8h40M78 8h40'/%3E%3Cpath d='M42 8c6-7 12-7 18 0c6 7 12 7 18 0'/%3E%3Cpath d='M42 8c6 7 12 7 18 0c6-7 12-7 18 0'/%3E%3C/g%3E%3Ccircle cx='60' cy='8' r='3.2' fill='%239e1b22' stroke='%23d9a83f' stroke-width='1.4'/%3E%3C/svg%3E");
+}
+.ta { font-family: 'Catamaran', sans-serif; }
+::selection { background: var(--gold); color: #1b0c05; }
+.band { display: block; height: 22px; background: var(--beads) repeat-x; }
+.foot .band { margin-top: -56px; margin-bottom: 40px; }
+.logo b { color: var(--gold); font-size: 2rem; }
+.mainnav a:hover { color: var(--gold); }
+h1, h2, h3 { color: var(--gold); }
+.sec-head h2::after { content: ""; display: block; width: 120px; height: 16px; margin-top: 10px; background: var(--flourish) no-repeat; }
+.slider { background: #4a0c10; color: #f7e6c4; border: 2px solid var(--accent); }
+.slide .pic { padding: 28px 28px 28px 0; }
+.slide .pic img { border-radius: 999px 999px 10px 10px / 44% 44% 10px 10px; border: 3px solid var(--accent); }
+.slide .pic::before { content: ""; position: absolute; top: 18px; left: calc(50% - 14px); width: 20px; height: 20px; border-radius: 50%; background: var(--emerald); border: 4px solid var(--accent); z-index: 1; }
+.btn.alt { color: var(--gold); }
+.promo { border: 2px solid var(--accent); border-radius: 120px 120px 10px 10px / 70px 70px 10px 10px; }
+.promo::after { background: rgba(20, 6, 3, .72); }
+.promo h2 { color: var(--gold); }
+.card { border: 2px solid var(--accent); border-radius: 180px 180px 12px 12px / 120px 120px 12px 12px; padding: 10px; overflow: visible; position: relative; margin-top: 10px; }
+.card::before { content: ""; position: absolute; top: -11px; left: calc(50% - 11px); width: 22px; height: 22px; border-radius: 50%; background: var(--ruby); border: 4px solid var(--accent); z-index: 1; }
+.card:nth-child(3n+2)::before { background: var(--emerald); }
+.card:nth-child(3n)::before { background: var(--lapis); }
+.card-media { border-radius: 170px 170px 6px 6px / 110px 110px 6px 6px; }
+.card-body { padding: 14px 8px 8px; text-align: center; align-items: center; }
+.card-meta { justify-content: center; }
+.card-foot { width: 100%; }
+.card-name { color: #fbe9c4; }
+.cat-media { border: 2px solid var(--accent); border-radius: 999px 999px 8px 8px / 60% 60% 8px 8px; }
+.cat { text-align: center; }
+.cat-name { color: var(--gold); font-family: var(--font-display); font-size: 1.25rem; font-weight: 400; }
+.story { border: 2px solid var(--accent); }
+.story h2 { color: var(--gold); }
+.branch { border: 1.5px solid rgba(217,168,63,.7); }
+.branch h3 { color: var(--gold); }
+.form { border: 1.5px solid rgba(217,168,63,.7); }
+.foot h2, .foot .brand b { color: var(--gold); }
+@media (max-width: 860px) {
+  .slide .pic { padding: 16px 16px 0; }
+  .slide .pic::before { top: 6px; }
+  .card { border-radius: 120px 120px 10px 10px / 80px 80px 10px 10px; padding: 6px; }
+  .card-media { border-radius: 110px 110px 6px 6px / 72px 72px 6px 6px; }
+}
+
+.t-tanjore .flag { top: auto; bottom: 10px; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+.ship-tile { --ship-bg: #3b0a0e; --ship-ink: #f7e6c4; align-items: center; text-align: center; }
+.ship-tile::before { display: none; }
+.ship-tile h3 { color: var(--gold); }
+
+</style>
+</head>
+<body class="t-tanjore">
+<div class="concept-bar">
+  <span>Design concept for Anjappar Chettinad Canada. Sample products, photos, prices and hours.</span>
+  <nav aria-label="Concept options"><a href="../">All options</a><a href="../silk/">4 Kanjivaram Silk</a><a href="../tanjore/" aria-current="page">5 Tanjore Gold</a><a href="../market/">6 Banana Leaf Market</a></nav>
+</div>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="#top"><b>Anjappar</b><span class="ta" lang="ta">அஞ்சப்பர் செட்டிநாடு · since 1964</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="#shop">Shop</a><a href="#dishes">Restaurant</a><a href="#feasts">Feasts</a><a href="#visit">Branches</a><a href="#catering">Catering</a></nav>
+    <div class="tools">
+      <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr">Search products and dishes</span><input type="search" data-search placeholder="Search biryani, masala, pickle"></label>
+      <button type="button" class="cartbtn" data-cart-open><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Cart</span><span data-cart-count>0</span></button>
+    </div>
+  </div>
+</header>
+<div class="servicebar"><div class="wrap">
+  <span>Restaurant: <b data-status>Open today</b> · pickup or delivery from Scarborough, Mississauga and Brampton</span>
+  <span>Pantry ships across Canada · free shipping over $75</span>
+</div></div>
+
+<div class="band" aria-hidden="true"></div>
+
+<div class="wrap layout" id="top">
+<main class="content">
+  <p data-search-note role="status"></p>
+  <div class="hero">
+    <section class="slider" data-slider aria-roledescription="carousel" aria-label="Highlights">
+      <div class="slide" data-title="Chettinad food since 1964">
+        <div class="copy">
+          <h1>Chettinad food since 1964, now in the GTA</h1>
+          <p>Pepper chicken, mutton biryani and banana leaf meals from our three kitchens. Order for pickup or delivery tonight.</p>
+          <div class="acts"><a class="btn" href="#dishes">Order food</a><a class="btn alt" href="#visit">Book a table</a></div>
+        </div>
+        <div class="pic"><img src="../img/mutton-sukka.jpg" alt="" width="1344" height="756" fetchpriority="high"></div>
+      </div>
+      <div class="slide" data-title="Masalas shipped across Canada">
+        <div class="copy">
+          <h2>Our masalas, shipped across Canada</h2>
+          <p>The spice blends our cooks grind every morning, packed for your kitchen. Free shipping over $75.</p>
+          <div class="acts"><a class="btn" href="#shop">Shop the pantry</a><a class="btn alt" href="#shop">See gift boxes</a></div>
+        </div>
+        <div class="pic"><img src="../img/p-pepper-masala.jpg" alt="" width="1344" height="756" loading="lazy"></div>
+      </div>
+      <div class="slide" data-title="Catering for 20 to 500 guests">
+        <div class="copy">
+          <h2>Catering for 20 to 500 guests</h2>
+          <p>Weddings, poojas and office lunches served on the leaf, with our cooks on site.</p>
+          <div class="acts"><a class="btn" href="#catering">Plan catering</a><a class="btn alt" href="#feasts">Party trays</a></div>
+        </div>
+        <div class="pic"><img src="../img/biryani.jpg" alt="" width="1344" height="756" loading="lazy"></div>
+      </div>
+      <div class="ctrl"><button type="button" data-prev aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dots"></div><button type="button" data-next aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    </section>
+    <div class="promos">
+      <a class="promo" href="#feasts"><img src="../img/crab.jpg" alt="" width="672" height="378" loading="lazy"><h2>Family feast for 4</h2><p>Pepper chicken, biryani, chicken 65 and more · <span class="price-tag">$89.95</span></p></a>
+      <a class="promo" href="#shop"><img src="../img/p-athirasam.jpg" alt="" width="672" height="378" loading="lazy"><h2>Chettinad spice box</h2><p>Seven masalas in a steel box · <span class="price-tag">$59.00</span></p></a>
+    </div>
+  </div>
+
+  <section class="sec" aria-labelledby="cats-h">
+    <div class="sec-head"><div><h2 id="cats-h">Shop by category</h2></div></div>
+    <div class="cats lift" id="cats"></div>
+  </section>
+
+  <section class="sec" id="shop" aria-labelledby="shop-h">
+    <div class="sec-head">
+      <div><h2 id="shop-h">The Chettinad pantry</h2><p>Masalas, pickles and sweets from our kitchen, shipped across Canada in 2 to 5 business days.</p></div>
+      <div class="tabs" role="group" aria-label="Filter the pantry">
+        <button type="button" data-filter="All" aria-pressed="true">All</button><button type="button" data-filter="Masalas" aria-pressed="false">Masalas</button><button type="button" data-filter="Pickles" aria-pressed="false">Pickles</button><button type="button" data-filter="Sweets and snacks" aria-pressed="false">Sweets and snacks</button><button type="button" data-filter="Ready to cook" aria-pressed="false">Ready to cook</button><button type="button" data-filter="Gift boxes" aria-pressed="false">Gift boxes</button>
+      </div>
+    </div>
+    <div class="grid" id="best"></div>
+  </section>
+
+  <div class="band" aria-hidden="true"></div>
+
+  <section class="sec" id="dishes" aria-labelledby="dishes-h">
+    <div class="sec-head">
+      <div><h2 id="dishes-h">Order from the restaurant</h2><p><span data-status>Open today</span>. Pickup in about 25 minutes, or delivery within 8 km of a branch.</p></div>
+      <label class="toggle"><input type="checkbox" data-veg-only> Vegetarian only</label>
+    </div>
+    <div class="grid" id="dishes-grid"></div>
+    <div class="more-row"><button type="button" class="btn alt" data-all-dishes>Show all 15 dishes</button></div>
+  </section>
+
+  <section class="sec" id="feasts" aria-labelledby="feasts-h">
+    <div class="sec-head"><div><h2 id="feasts-h">Family feasts and party trays</h2><p>Order a day ahead for trays of ten or more.</p></div></div>
+    <div class="grid three" id="feasts-grid"></div>
+  </section>
+
+  <div class="band" aria-hidden="true"></div>
+
+  <section class="sec" aria-labelledby="story-h">
+    <div class="story">
+      <figure><img src="../img/mansion.jpg" alt="Inside a Chettinad mansion in Karaikudi" width="1200" height="800" loading="lazy"><figcaption>A Chettinad mansion, Karaikudi</figcaption></figure>
+      <div class="txt">
+        <h2 id="story-h">Since 1964</h2>
+        <p>Anjappar opened in Chennai in 1964 to cook the food of Chettinad, the merchant towns around Karaikudi. The same recipes now cook in Asia, Europe, the United States and the GTA, and the spice blends are still roasted and ground every morning.</p>
+        <dl class="facts"><div><dt>First kitchen</dt><dd>Chennai, 1964</dd></div><div><dt>Recipes from</dt><dd>Karaikudi</dd></div><div><dt>In the GTA</dt><dd>3 branches</dd></div><div><dt>Pantry</dt><dd>Ships Canada-wide</dd></div></dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="visit" aria-labelledby="visit-h">
+    <div class="sec-head"><div><h2 id="visit-h">Visit, book or cater</h2><p>Three branches, open every day. Book a table or tell us about your event.</p></div></div>
+    <div class="visit-grid" id="branch-grid"></div>
+    <div class="forms">
+      <form class="form" data-concept="Thank you. In the live site this request goes straight to the branch, and they confirm by text within the hour.">
+        <h3>Book a table</h3><p>Groups of up to 20. Larger groups, use catering.</p>
+        <div class="fields">
+          <label>Name<input name="name" autocomplete="name" required></label>
+          <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+          <label>Branch<select name="branch"><option>Scarborough</option><option>Mississauga</option><option>Brampton</option></select></label>
+          <label>Guests<input name="guests" type="number" min="1" max="20" value="4" required></label>
+          <label>Date<input name="date" type="date" required></label>
+          <label>Time<input name="time" type="time" min="11:30" max="21:30" value="19:00" required></label>
+        </div>
+        <button class="btn" type="submit">Request the table</button>
+        <p class="form-done" role="status" hidden></p>
+      </form>
+      <form class="form" id="catering" data-concept="Thank you. In the live site our catering team replies within one working day with a menu and a quote.">
+        <h3>Catering enquiry</h3><p>Weddings, poojas, birthdays and office lunches, 20 to 500 guests.</p>
+        <div class="fields">
+          <label>Name<input name="cname" autocomplete="name" required></label>
+          <label>Email or phone<input name="contact" required></label>
+          <label>Event date<input name="edate" type="date" required></label>
+          <label>Guests<input name="eguests" type="number" min="20" max="500" value="80" required></label>
+          <label class="full">Event and menu ideas<textarea name="notes" placeholder="For example: wedding lunch, half vegetarian, banana leaf service"></textarea></label>
+        </div>
+        <button class="btn" type="submit">Send enquiry</button>
+        <p class="form-done" role="status" hidden></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<aside class="minicart" aria-label="Your cart">
+  <h2>Your cart</h2>
+  <div class="mc-body"></div>
+</aside>
+</div>
+
+<footer class="foot">
+  <div class="band" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="brand"><b>Anjappar</b><span class="ta" lang="ta">அஞ்சப்பர் செட்டிநாடு</span><p>Chettinad cooking since 1964. Restaurant food in the GTA, pantry shipped across Canada.</p></div>
+      <div><h2>Shop</h2><ul><li><a href="#shop">Masalas</a></li><li><a href="#shop">Pickles</a></li><li><a href="#shop">Sweets and snacks</a></li><li><a href="#shop">Gift boxes</a></li></ul></div>
+      <div><h2>Restaurant</h2><ul><li><a href="#dishes">Order food</a></li><li><a href="#feasts">Family feasts</a></li><li><a href="#visit">Book a table</a></li><li><a href="#catering">Catering</a></li></ul></div>
+      <div><h2>Branches</h2><ul><li>Scarborough, 3090 Eglinton Ave E</li><li>Mississauga, 4310 Sherwood Towne Blvd</li><li>Brampton, 1 Bartley Bull Pkwy</li></ul></div>
+      <div class="newsbox"><h2>Festival offers by email</h2><form class="news" data-concept="Thanks. In the live site you would now be on the list."><label class="sr" for="news-tanjore">Email address</label><input id="news-tanjore" type="email" autocomplete="email" placeholder="you@example.com" required><button class="btn-sm" type="submit">Join</button></form><p class="form-done" role="status" hidden></p><ul style="margin-top:14px"><li>Shipping: 2 to 5 business days</li><li>Pickup and delivery from 11:30 am</li></ul></div>
+    </div>
+    <div class="legal">
+      <p>Design concept by Mi Media Labs for Anjappar Chettinad Canada, not the live site. Products, prices, hours and photos are samples. Prices in CAD plus 13% HST.</p>
+      <details class="credits"><summary>Photo credits</summary><p>Found photos, used as samples until the client's own: <a href="https://commons.wikimedia.org/w/index.php?curid=146045904">“Chettinad mansion colors”</a> by Kvenkat07, CC0; <a href="https://commons.wikimedia.org/w/index.php?curid=17765381">“A banana leaf with Tamil bites - Murukku”</a> by எஸ்ஸார், CC BY-SA 3.0; <a href="https://commons.wikimedia.org/w/index.php?curid=40987109">“Athirasam of Salem”</a> by Thamizhpparithi Maari, CC BY-SA 4.0; <a href="https://commons.wikimedia.org/w/index.php?curid=40972837">“South Indian traditional sweets called &#x27;Seedai&#x27; in tamil mad”</a> by Jagisnowjughead, CC BY-SA 4.0; <a href="https://commons.wikimedia.org/w/index.php?curid=89589329">“Mango pickle in plate 4”</a> by Suyash.dwivedi, CC BY-SA 4.0; <a href="https://commons.wikimedia.org/w/index.php?curid=19945714">“Mango Pickle Home Made Style”</a> by Miansari66, CC0; <a href="https://commons.wikimedia.org/w/index.php?curid=40894050">“Idli Podi”</a> by Booradleyp1, CC BY-SA 4.0; <a href="https://commons.wikimedia.org/w/index.php?curid=103166032">“Sambar powder”</a> by Keerthinellikkalaya, CC BY-SA 4.0; <a href="https://commons.wikimedia.org/w/index.php?curid=3382410">“Garam Masala new 2008”</a> by Holger Casselmann, CC BY-SA 4.0; <a href="https://commons.wikimedia.org/w/index.php?curid=40168791">“Garam masala used for making Biryani and Hyderabadi Haleem”</a> by Breville USA, CC BY 2.0; <a href="https://commons.wikimedia.org/w/index.php?curid=92191444">“Masala-dabba-stainless-steel”</a> by Sheetal msc, CC BY-SA 4.0; <a href="https://commons.wikimedia.org/w/index.php?curid=40990418">“Paal payasam”</a> by Ross thres, CC BY-SA 4.0. Dish photos without a credit are generated samples.</p></details>
+    </div>
+  </div>
+</footer>
+
+<script src="../shared/data.js"></script>
+<script src="../shared/cart.js"></script>
+<script src="../shared/shop.js"></script>
+<script>
+document.documentElement.classList.add('js');
+AJHome.init({ key: 'aj-tanjore', imgBase: '../img/' });
+(function () {
+  /* all dishes + veg only */
+  const grid = document.getElementById('dishes-grid'), all = document.querySelector('[data-all-dishes]'), veg = document.querySelector('[data-veg-only]');
+  function applyVeg() { grid.querySelectorAll('.card').forEach((c) => { c.hidden = veg.checked && c.dataset.veg !== 'true'; }); }
+  all.addEventListener('click', () => { grid.innerHTML = AJ.dishes.map((d) => AJHome.card(d, { cls: 'dish', desc: false })).join(''); all.parentElement.hidden = true; applyVeg(); });
+  veg.addEventListener('change', applyVeg);
+  /* mini cart (shown as a sticky column in the market design) */
+  const mc = document.querySelector('.mc-body');
+  function drawMini(e) {
+    const items = (e && e.detail ? e.detail.items : AJCart.state.items), t = AJCart.totals();
+    mc.innerHTML = items.length ? `<ul class="mc-list">${items.map((i) => { const d = AJ.byId(i.id); return `<li><span>${i.qty} × ${d.name}</span><span>${AJ.money(d.price * i.qty)}</span></li>`; }).join('')}</ul>
+      <p class="mc-total"><span>Subtotal</span><span>${AJ.money(t.sub)}</span></p><button type="button" class="btn" data-cart-open>Review and checkout</button>`
+      : `<p class="mc-empty">Your cart is empty. Add a dish for tonight or a masala for your kitchen.</p>`;
+    const left = Math.max(0, 75 - t.shopSub), st = AJ.status();
+    mc.insertAdjacentHTML('beforeend', `<p class="mc-ship">${t.shopSub === 0 ? 'Pantry orders over $75 ship free across Canada.' : left ? `Add ${AJ.money(left)} more from the pantry for free shipping.` : 'Your pantry order ships free.'}
+      <span class="mc-meter" aria-hidden="true"><i style="transform:scaleX(${Math.min(1, t.shopSub / 75)})"></i></span></p>
+      <p class="mc-status"><b>Restaurant</b><span>${st.text}. Pickup in about 25 minutes from Scarborough, Mississauga or Brampton.</span></p>`);
+  }
+  document.addEventListener('aj:cart', drawMini); drawMini();
+})();
+</script>
+</body>
+</html>

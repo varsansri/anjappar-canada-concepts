@@ -17,6 +17,9 @@ OUT = ROOT / "pdf"
 OUT.mkdir(exist_ok=True)
 REPO_URL = "https://varsansri.github.io/anjappar-canada-concepts"
 CONCEPTS = (
+    ("silk", "Kanjivaram Silk"),
+    ("tanjore", "Tanjore Gold"),
+    ("market", "Banana Leaf Market"),
     ("mansion", "Chettinad Mansion"),
     ("noir", "Banana Leaf Noir"),
     ("kolam", "Kolam"),

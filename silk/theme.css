@@ -1,0 +1,55 @@
+:root {
+  --bg: #5e0b16; --surface: #4c0811; --ink: #fbeee0; --muted: #ebcfb7;
+  --accent: #d8a945; --accent-ink: #3b0710; --accent-hover: #e9bf62; --focus: #f6d68a;
+  --gold: #f1cd7a; --peacock: #0d4a52; --peacock-2: #0a3d44;
+  --card-bg: var(--peacock); --card-ink: #f6f0e6; --card-muted: #c6e2dd; --price: #f1cd7a; --heat: #ffb36b;
+  --radius: 2px; --btn-radius: 2px; --gap: 20px; --sec-gap: 72px; --margin: 24px;
+  --font-display: 'Bodoni Moda', 'Didot', serif; --display-weight: 600; --display-track: 0;
+  --font-text: 'Hind Madurai', system-ui, sans-serif;
+  --bar-bg: #3f0710; --bar-ink: #fbeee0; --service-bg: var(--peacock); --service-ink: #f6f0e6;
+  --field-line: rgba(216,169,69,.75); --field-bg: rgba(0,0,0,.2); --placeholder: #e6cfb6; --tab-line: rgba(216,169,69,.8);
+  --story-bg: var(--peacock); --story-ink: #f6f0e6; --form-bg: var(--peacock); --form-ink: #f6f0e6;
+  --foot-bg: #3f0710; --foot-ink: #fbeee0; --flag-bg: #d8a945; --flag-ink: #3b0710; --ctrl-bg: rgba(216,169,69,.22);
+  --done-bg: rgba(216,169,69,.2); --alt-hover: rgba(216,169,69,.15); --open: #7fd39b;
+  --zari: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='36'%3E%3Crect width='40' height='36' fill='%230d4a52'/%3E%3Crect y='3' width='40' height='2' fill='%23d8a945'/%3E%3Crect y='31' width='40' height='2' fill='%23d8a945'/%3E%3Cpath d='M0 29L10 11L20 29ZM20 29L30 11L40 29Z' fill='%23d8a945'/%3E%3Cpath d='M4.5 29L10 19L15.5 29ZM24.5 29L30 19L35.5 29Z' fill='%230d4a52'/%3E%3Ccircle cx='20' cy='9' r='2' fill='%23d8a945'/%3E%3Ccircle cx='0' cy='9' r='2' fill='%23d8a945'/%3E%3Ccircle cx='40' cy='9' r='2' fill='%23d8a945'/%3E%3C/svg%3E");
+  --zari-sm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12'%3E%3Crect width='16' height='12' fill='%233f0710'/%3E%3Crect y='1' width='16' height='1' fill='%23d8a945'/%3E%3Cpath d='M0 11L4 4L8 11ZM8 11L12 4L16 11Z' fill='%23d8a945'/%3E%3C/svg%3E");
+  --butta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='%23d8a945' fill-opacity='.14'%3E%3Cpath d='M28 19l5 9-5 9-5-9z'/%3E%3Ccircle cx='0' cy='0' r='2'/%3E%3Ccircle cx='56' cy='0' r='2'/%3E%3Ccircle cx='0' cy='56' r='2'/%3E%3Ccircle cx='56' cy='56' r='2'/%3E%3C/g%3E%3C/svg%3E");
+}
+body { background-color: var(--bg); background-image: var(--butta); }
+.ta { font-family: 'Hind Madurai', sans-serif; }
+::selection { background: var(--gold); color: #3b0710; }
+.band { display: block; height: 36px; background: var(--zari) repeat-x; }
+.foot .band { margin-top: -56px; margin-bottom: 40px; }
+.topbar { box-shadow: 0 6px 18px rgba(20, 0, 4, .35); }
+.logo b { color: var(--gold); letter-spacing: .02em; }
+.mainnav a:hover { color: var(--gold); }
+h1, h2, h3 { color: var(--gold); }
+.slide h1, .slide h2 { color: var(--gold); }
+.card-name { color: #fff3dc; font-family: var(--font-display); font-weight: 600; }
+.slider { background: var(--peacock); color: #f6f0e6; }
+.slider::before { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(216,169,69,.75); z-index: 3; pointer-events: none; }
+.slide .copy { padding-left: 52px; }
+.slide .pic img { border-left: 3px solid var(--accent); }
+.btn.alt { color: var(--gold); }
+.promo { border: 1px solid rgba(216,169,69,.7); }
+.promo::after { background: rgba(48, 4, 12, .74); }
+.promo h2 { color: var(--gold); }
+.card { border: 1px solid rgba(216,169,69,.6); }
+.card-media::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: var(--zari-sm) repeat-x; }
+.cat-media { border: 1px solid rgba(216,169,69,.7); padding: 5px; background: var(--peacock); }
+.cat-media img { border-radius: 1px; }
+.cat-name { color: var(--gold); font-family: var(--font-display); font-size: 1.1875rem; }
+.cat-note { color: var(--muted); }
+.story { border: 1px solid rgba(216,169,69,.6); }
+.story h2 { color: var(--gold); }
+.branch { border: 1px solid rgba(216,169,69,.6); }
+.branch h3 { color: var(--gold); }
+.form { border: 1px solid rgba(216,169,69,.6); }
+.foot h2 { color: var(--gold); }
+.foot .brand b { color: var(--gold); }
+.add, .stepper { box-shadow: inset 0 -2px 0 rgba(59,7,16,.25); }
+
+.ship-tile { --ship-bg: #5e0b16; --ship-ink: #fbeee0; }
+.ship-tile h3 { color: var(--gold); }
+.slider .ctrl { color: #fbeee0; }
+@media (max-width: 860px) { .slide .copy { padding-left: 28px; } .slider::before { inset: 6px; } }

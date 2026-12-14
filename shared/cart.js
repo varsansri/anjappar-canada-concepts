@@ -11,9 +11,12 @@ window.AJCart = (function () {
   function count() { return state.items.reduce((a, i) => a + i.qty, 0); }
   function totals() {
     const sub = state.items.reduce((a, i) => a + AJ.byId(i.id).price * i.qty, 0);
-    const fee = state.mode === 'delivery' && sub > 0 ? DELIVERY_FEE : 0;
-    const tax = (sub + fee) * HST;
-    return { sub, fee, tax, total: sub + fee + tax };
+    const food = state.items.some((i) => AJ.byId(i.id).kind !== 'shop');
+    const shopSub = state.items.reduce((a, i) => a + (AJ.byId(i.id).kind === 'shop' ? AJ.byId(i.id).price * i.qty : 0), 0);
+    const fee = food && state.mode === 'delivery' && sub > 0 ? DELIVERY_FEE : 0;
+    const ship = shopSub > 0 && shopSub < 75 ? 9.99 : 0;
+    const tax = (sub + fee + ship) * HST;
+    return { sub, fee, ship, shopSub, food, tax, total: sub + fee + ship + tax };
   }
   function emit() {
     document.querySelectorAll('[data-cart-count]').forEach((el) => { el.textContent = count(); });
@@ -40,7 +43,7 @@ window.AJCart = (function () {
       const d = AJ.byId(i.id);
       return `<li class="aj-line">
         <img src="${imgBase}${d.img}.jpg" alt="" width="64" height="64" loading="lazy">
-        <div class="aj-line-main"><span class="aj-line-name">${d.name}</span><span class="aj-line-price">${AJ.money(d.price * i.qty)}</span>
+        <div class="aj-line-main"><span class="aj-line-name">${d.name}${d.size ? ' · ' + d.size : ''}</span><span class="aj-line-price">${AJ.money(d.price * i.qty)}</span>
           <div class="aj-qty" role="group" aria-label="Quantity of ${d.name}">
             <button type="button" data-q="${i.id}" data-d="-1" aria-label="One less ${d.name}">−</button>
             <span aria-live="polite">${i.qty}</span>
@@ -49,17 +52,19 @@ window.AJCart = (function () {
     }).join('');
     dlg.querySelector('.aj-cart-body').innerHTML = state.items.length ? `
       <ul class="aj-lines">${items}</ul>
-      <div class="aj-form">
+      ${t.food ? `<div class="aj-form">
         <label>Branch<select data-f="branch">${AJ.branches.map((x) => `<option value="${x.id}"${x.id === state.branch ? ' selected' : ''}>${x.name}, ${x.street}</option>`).join('')}</select></label>
         <fieldset class="aj-mode"><legend>How you get it</legend>
           <label><input type="radio" name="aj-mode" value="pickup"${state.mode === 'pickup' ? ' checked' : ''}> Pickup at ${b.name}</label>
           <label><input type="radio" name="aj-mode" value="delivery"${state.mode === 'delivery' ? ' checked' : ''}> Delivery, within 8 km</label>
         </fieldset>
         <label>${state.mode === 'pickup' ? 'Pickup time' : 'Delivery time'}<select data-f="slot">${slots.map((s) => `<option value="${s.v}"${s.v === state.slot ? ' selected' : ''}>${s.t}</option>`).join('')}</select></label>
-      </div>
+      </div>` : ''}
+      ${t.shopSub ? `<p class="aj-ship-note">Shop items ship across Canada in 2 to 5 business days${t.ship ? ', free over $75' : ', free shipping on this order'}.</p>` : ''}
       <dl class="aj-totals">
         <div><dt>Subtotal</dt><dd>${AJ.money(t.sub)}</dd></div>
         ${t.fee ? `<div><dt>Delivery</dt><dd>${AJ.money(t.fee)}</dd></div>` : ''}
+        ${t.shopSub ? `<div><dt>Shipping</dt><dd>${t.ship ? AJ.money(t.ship) : 'Free'}</dd></div>` : ''}
         <div><dt>HST 13%</dt><dd>${AJ.money(t.tax)}</dd></div>
         <div class="aj-total"><dt>Total</dt><dd>${AJ.money(t.total)} CAD</dd></div>
       </dl>
@@ -112,5 +117,6 @@ window.AJCart = (function () {
     dlg.addEventListener('close', () => document.documentElement.classList.remove('aj-locked'));
     emit();
   }
-  return { init, add, open, count, totals, get state() { return state; } };
+  function qtyOf(id) { const it = state.items.find((i) => i.id === id); return it ? it.qty : 0; }
+  return { init, add, open, count, totals, setQty, qtyOf, get state() { return state; } };
 })();
