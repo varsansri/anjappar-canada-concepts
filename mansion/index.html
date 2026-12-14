@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Anjappar Chettinad Canada · Option 1, Chettinad Mansion (design concept)</title>
+<meta name="description" content="Design concept for Anjappar Chettinad Canada: Chettinad food since 1964, ordered online for pickup or delivery in Scarborough, Mississauga and Brampton.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Work+Sans:wght@400;500&family=Noto+Serif+Tamil:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/concept.css">
+<link rel="stylesheet" href="../shared/cart.css">
+<style>
+:root {
+  --bg: #efe9df; --surface: #e3dacb; --ink: #24140f; --muted: #5b463b;
+  --accent: #7b1e22; --accent-ink: #fbf1e4;
+  --ochre: #d6ad5c; --ochre-ink: #24140f;
+  --red: #9e3328; --red-ink: #fbefe2;
+  --green: #2f5647; --green-ink: #f1ebdf;
+  --maroon: #6a1a1f; --maroon-ink: #f7eadb;
+  --teak: #2b1a12; --teak-ink: #efe3d1;
+  --font-display: 'Cormorant Garamond', Georgia, serif; --display-weight: 500;
+  --font-text: 'Work Sans', system-ui, sans-serif;
+  --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --step-head: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+  --step-hero: clamp(3.5rem, 8.6vw, 8.25rem);
+  --margin: clamp(16px, 2.2vw, 32px);
+  --radius: 4px;
+  --concept-bg: #24140f; --concept-ink: #efe3d1;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-text); font-size: var(--step-body); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.02em; line-height: 1.0; margin: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; font: inherit; font-weight: 500; font-size: 1.0625rem;
+  background: var(--accent); color: var(--accent-ink); border: 0; border-radius: var(--radius); text-decoration: none; cursor: pointer;
+  transition: transform 140ms ease, background-color 200ms ease; }
+.btn:hover { background: #8f262b; }
+.btn:active { transform: scale(.97); }
+.btn.light { background: var(--bg); color: var(--ink); }
+.btn.light:hover { background: #fff8ee; }
+
+/* ---------- fixed chapter bar ---------- */
+.bar { position: fixed; inset: 0 0 auto 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: 10px var(--margin); background: var(--bar-bg, var(--bg)); color: var(--bar-ink, var(--ink));
+  transform: translateY(-100%); transition: transform 360ms cubic-bezier(.22,1,.36,1), background-color 300ms ease, color 300ms ease; }
+.bar.show { transform: none; }
+.bar .mark { font-family: var(--font-display); font-size: 1.75rem; font-weight: 600; text-decoration: none; letter-spacing: -0.01em; }
+.bar nav { display: flex; gap: 28px; font-size: 1rem; }
+.bar nav a { padding: 8px 0; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-color: transparent; transition: text-decoration-color 220ms ease; }
+.bar nav a:hover { text-decoration-color: currentColor; }
+.bar .order { font: inherit; font-size: 1rem; font-weight: 500; min-height: 44px; padding: 0 18px; border: 0; border-radius: var(--radius); cursor: pointer;
+  background: var(--bar-ink, var(--ink)); color: var(--bar-bg, var(--bg)); transition: transform 140ms ease, background-color 300ms ease, color 300ms ease; }
+.bar .order:active { transform: scale(.96); }
+
+/* ---------- hero ---------- */
+.hero { height: calc(100svh - 40px); min-height: 620px; padding: 10px; display: grid; grid-template-columns: 5fr 1fr; gap: 10px; }
+.panel { position: relative; overflow: hidden; border-radius: 12px; }
+.panel > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); animation: drift 14s cubic-bezier(.22,1,.36,1) forwards; }
+@keyframes drift { to { transform: scale(1); } }
+.panel::after { content: ""; position: absolute; inset: 0; background: rgba(20, 10, 6, .38); }
+.panel > * { z-index: 1; }
+.panel .wordmark { position: absolute; top: 28px; left: 28px; color: #fbf1e4; text-decoration: none; display: grid; gap: 2px; }
+.panel .wordmark b { font-family: var(--font-display); font-weight: 600; font-size: 2rem; line-height: 1; }
+.panel .wordmark span { font-size: 1rem; }
+.panel h1 { position: absolute; top: 22%; left: 0; right: 0; text-align: center; color: #fbf1e4; font-size: var(--step-hero); line-height: .98; padding: 0 24px; }
+.panel .lede { position: absolute; left: 28px; bottom: 36px; max-width: 34ch; color: #fbf1e4; font-size: 1.125rem; line-height: 1.45; margin: 0; }
+.panel .cta { position: absolute; left: 50%; bottom: 36px; transform: translateX(-50%); }
+.swatches { display: grid; grid-template-rows: repeat(5, 1fr); border-radius: 12px; overflow: hidden; }
+.swatches a { padding: 20px; text-decoration: none; font-size: 1rem; font-weight: 500; transition: padding-left 220ms ease; }
+.swatches a:hover, .swatches a:focus-visible { padding-left: 30px; }
+.swatches a small { display: block; font-size: var(--step-small); font-weight: 400; margin-top: 4px; }
+.sw-ochre { background: var(--ochre); color: var(--ochre-ink); }
+.sw-red { background: var(--red); color: var(--red-ink); }
+.sw-green { background: var(--green); color: var(--green-ink); }
+.sw-maroon { background: var(--maroon); color: var(--maroon-ink); }
+.sw-teak { background: var(--teak); color: var(--teak-ink); }
+
+/* ---------- intro: pinned sentence, photographs pass ---------- */
+.intro { position: relative; height: 250svh; }
+.intro .pin { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; z-index: 2; pointer-events: none; }
+.intro .pin p { width: min(62vw, 880px); margin: 0; text-align: center; font-family: var(--font-display); font-size: clamp(1.75rem, 1rem + 2vw, 2.25rem); line-height: 1.15; font-weight: 500;
+  background: var(--bg); padding: 28px 36px; border-radius: var(--radius); }
+.intro .pass { position: absolute; inset: 0; z-index: 1; }
+.intro .pass figure { position: absolute; margin: 0; }
+.intro .pass img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius); }
+.intro .p1 { left: 6vw; top: 18svh; width: 24vw; aspect-ratio: 4/5; }
+.intro .p2 { right: var(--margin); top: 88svh; width: 38vw; aspect-ratio: 16/10; }
+.intro .p3 { left: 30vw; top: 160svh; width: 18vw; aspect-ratio: 1; }
+.intro figcaption { font-size: var(--step-small); margin-top: 8px; color: var(--muted); }
+
+/* ---------- menu: sticky photograph, active list ---------- */
+.menu { background: var(--ochre); color: var(--ochre-ink); padding: 160px var(--margin) 180px; }
+.menu-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 24px; }
+.menu .stick { grid-column: 1 / 6; position: sticky; top: 12vh; align-self: start; aspect-ratio: 4/5; }
+.menu .stick img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius); transition: opacity 300ms ease; }
+.menu .stick img.off { opacity: 0; }
+.menu .list { grid-column: 7 / 13; }
+.menu h2 { font-size: var(--step-head); margin-bottom: 20px; }
+.menu .list > p { margin: 0 0 40px; max-width: 46ch; }
+.menu h3 { font-family: var(--font-text); font-size: 1rem; font-weight: 500; letter-spacing: 0; margin: 40px 0 8px; color: var(--teak); }
+.dishes { list-style: none; margin: 0; padding: 0; }
+.dish { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 4px 16px; padding: 14px 12px; margin: 0 -12px; border-radius: var(--radius); color: #4b3424; transition: background-color 240ms ease, color 240ms ease; }
+.dish.active { background: rgba(255, 246, 230, .45); color: var(--ink); }
+.dish .nm { font: inherit; text-align: left; background: none; border: 0; padding: 0; color: inherit; cursor: pointer; font-family: var(--font-display); font-size: clamp(1.375rem, 1.1rem + .8vw, 1.75rem); font-weight: 600; line-height: 1.15; }
+.dish .nm .ta { display: block; font-size: 0.9375rem; font-weight: 500; margin-top: 2px; }
+.dish .pr { font-variant-numeric: tabular-nums; font-size: 1rem; }
+.dish .add { font: inherit; font-size: 0.9375rem; font-weight: 500; min-height: 44px; min-width: 76px; padding: 0 14px; border: 0; border-radius: var(--radius); background: var(--teak); color: var(--teak-ink); cursor: pointer; transition: transform 140ms ease, background-color 200ms ease; }
+.dish .add:hover { background: var(--accent); }
+.dish .add:active { transform: scale(.95); }
+.dish .add.is-added { background: var(--green); }
+.dish .more { grid-column: 1 / -1; display: grid; grid-template-rows: 0fr; transition: grid-template-rows 300ms ease; }
+.dish.active .more { grid-template-rows: 1fr; }
+.dish .more > div { overflow: hidden; }
+.dish .more p { margin: 6px 0 2px; font-size: 0.9375rem; max-width: 44ch; line-height: 1.5; }
+.dish .heat { font-size: var(--step-small); }
+
+/* ---------- showcase: one frame, three distances ---------- */
+.show { position: relative; height: 260svh; }
+.show .stage { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: 1fr auto 1fr; grid-template-rows: 1fr auto 1fr; align-items: center; justify-items: center; overflow: hidden; }
+.show h2 { grid-column: 1 / -1; font-size: clamp(3rem, 7vw, 7rem); text-align: center; }
+.show .top { grid-row: 1; align-self: end; margin-bottom: 20px; }
+.show .bottom { grid-row: 3; align-self: start; margin-top: 20px; opacity: 0; transform: translateY(20px); transition: opacity 600ms ease, transform 600ms cubic-bezier(.22,1,.36,1); }
+.show.s2 .bottom, .show.s3 .bottom { opacity: 1; transform: none; }
+.show .frame { grid-row: 2; grid-column: 2; width: min(30vw, 420px); aspect-ratio: 4/5; overflow: hidden; border-radius: var(--radius); }
+.show .frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms cubic-bezier(.22,1,.36,1); }
+.show.s2 .frame img { transform: scale(1.8); transform-origin: 30% 40%; }
+.show.s3 .frame img { transform: scale(3.2); transform-origin: 70% 65%; }
+.show .cap { grid-row: 2; grid-column: 3; justify-self: start; align-self: start; margin-left: 32px; max-width: 28ch; font-size: 1.0625rem; opacity: 0; transition: opacity 600ms ease; }
+.show.s3 .cap { opacity: 1; }
+.show .mk { position: absolute; left: 0; width: 2px; height: 2px; opacity: 0; } /* taste-skill-ignore: invisible scroll markers */
+
+/* ---------- about: wide photo, colour tile, facts ---------- */
+.about { background: var(--red); color: var(--red-ink); padding: 180px var(--margin); }
+.about h2 { font-size: var(--step-head); }
+.about .lead { font-size: clamp(1.1875rem, 1rem + .5vw, 1.375rem); max-width: 52ch; margin: 24px 0 72px; line-height: 1.5; }
+.about .tiles { display: grid; grid-template-columns: 8fr 4fr; gap: 16px; align-items: start; }
+.about .wide { position: relative; aspect-ratio: 16/10; }
+.about .wide img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius); }
+.about .wide p { position: absolute; top: 0; right: 0; width: 320px; margin: 0; padding: 20px; background: var(--bg); color: var(--ink); font-size: 1rem; line-height: 1.5; border-radius: 0 var(--radius) 0 var(--radius); }
+.about .tile { background: var(--ochre); border-radius: var(--radius); aspect-ratio: 4/3.2; display: grid; place-items: center; overflow: hidden; }
+.about .tile svg { width: 86%; height: auto; }
+.about dl { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; margin: 24px 0 0; }
+.about dt { font-size: var(--step-small); }
+.about dd { margin: 2px 0 0; font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; line-height: 1.1; }
+.about figcaption { font-size: var(--step-small); margin-top: 8px; }
+
+/* ---------- branches: visit card on a photograph ---------- */
+.visit { position: relative; min-height: 100svh; background: var(--green); }
+.visit > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.visit .card { position: relative; z-index: 1; margin-left: auto; margin-right: 60px; top: 60px; width: 400px; background: var(--bg); color: var(--ink); border-radius: 8px; padding: 32px; }
+.visit .card { position: sticky; }
+.visit-wrap { padding: 60px 0 120px; position: relative; z-index: 1; }
+.visit h2 { font-size: 2.5rem; margin-bottom: 18px; }
+.tabs { display: flex; gap: 6px; margin-bottom: 20px; flex-wrap: wrap; }
+.tabs button { font: inherit; font-size: 0.9375rem; min-height: 44px; padding: 0 14px; border: 0; border-radius: var(--radius); background: var(--surface); color: var(--ink); cursor: pointer; transition: background-color 200ms ease, transform 140ms ease; }
+.tabs button[aria-selected="true"] { background: var(--green); color: var(--green-ink); }
+.tabs button:active { transform: scale(.96); }
+.visit address { font-style: normal; font-size: 1.0625rem; line-height: 1.45; }
+.visit .now { margin: 14px 0; font-weight: 500; display: flex; align-items: center; gap: 10px; }
+.visit .now::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--muted); }
+.visit .now.open::before { background: #2f8a55; }
+.visit table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; margin: 6px 0 20px; }
+.visit td { padding: 5px 0; }
+.visit td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.visit .dir { display: inline-block; margin-bottom: 22px; font-size: 1rem; }
+.visit .btn { width: 100%; }
+
+/* ---------- catering: three photographs, then a field ---------- */
+.strip { display: grid; grid-template-columns: repeat(3, 1fr); height: 40svh; min-height: 260px; }
+.strip img { width: 100%; height: 100%; object-fit: cover; }
+.field { background: var(--maroon); color: var(--maroon-ink); min-height: 44svh; padding: 80px var(--margin); display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; position: relative; }
+.field .txt { grid-column: 1 / 8; }
+.field h2 { font-size: var(--step-head); margin-bottom: 24px; }
+.field .stmt { font-size: clamp(1.375rem, 1.1rem + .8vw, 1.875rem); line-height: 1.3; margin: 0; max-width: 34ch; }
+.field .stmt a { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 6px; transition: color 200ms ease; }
+.field .stmt a:hover { color: var(--ochre); }
+.field .small { margin: 32px 0 0; font-size: 1rem; }
+.field figure { grid-column: 10 / 13; align-self: end; justify-self: end; margin: 0; width: 220px; }
+.field figure img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: var(--radius); }
+.field figcaption { font-size: var(--step-small); margin-top: 8px; }
+
+/* ---------- footer: photograph half, menu half ---------- */
+footer { display: grid; grid-template-columns: 1fr 1fr; min-height: 100svh; background: var(--teak); color: var(--teak-ink); }
+footer .ph { position: relative; overflow: hidden; }
+footer .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; transform: scale(1.35); }
+footer .side { padding: 80px var(--margin) 28px 8%; display: flex; flex-direction: column; }
+footer .fmark { font-family: var(--font-display); font-size: 2rem; font-weight: 600; margin-bottom: 40px; }
+footer .fmark .ta { font-size: 1.125rem; display: block; margin-top: 4px; }
+footer nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+footer nav a { font-family: var(--font-display); font-size: clamp(1.875rem, 2.6vw, 2.75rem); font-weight: 600; text-decoration: none; display: inline-block; transition: transform 220ms ease, color 220ms ease; line-height: 1; }
+footer nav a:hover, footer nav a:focus-visible { transform: translateX(12px); color: var(--ochre); }
+footer .blocks { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 64px; font-size: 0.9375rem; line-height: 1.5; }
+footer .blocks p { margin: 0; }
+footer .legal { margin-top: auto; padding-top: 48px; font-size: var(--step-small); line-height: 1.5; }
+footer .legal a { text-underline-offset: 3px; }
+
+/* ---------- phone ---------- */
+@media (max-width: 860px) {
+  .bar nav { display: none; }
+  .hero { height: auto; min-height: 0; padding: 8px; grid-template-columns: 1fr; }
+  .panel { height: 64svh; min-height: 440px; }
+  .panel h1 { font-size: 12vw; top: 24%; }
+  .panel .lede { display: none; }
+  .swatches { grid-template-rows: none; }
+  .swatches a { padding: 14px 18px; font-size: 0.9375rem; min-height: 52px; }
+  .swatches a small { display: none; }
+  .intro { height: 220svh; }
+  .intro .pin p { width: auto; margin: 0 20px; font-size: 1.5rem; padding: 20px; }
+  .intro .p1 { width: 64vw; left: 20px; top: 12svh; }
+  .intro .p2 { width: 78vw; right: 20px; top: 80svh; }
+  .intro .p3 { width: 52vw; left: 20px; top: 150svh; }
+  .menu { padding: 96px 20px 120px; }
+  .menu-grid { display: block; }
+  .menu .stick { position: sticky; top: 56px; z-index: 2; aspect-ratio: auto; height: 30svh; margin: 0 -20px 16px; }
+  .menu .stick img { border-radius: 0; }
+  .dish { grid-template-columns: 1fr auto; }
+  .dish .pr { grid-column: 2; grid-row: 1; }
+  .dish .add { grid-column: 2; grid-row: 2; }
+  .dish .more { grid-row: 2; grid-column: 1; }
+  .show { height: 220svh; }
+  .show .stage { grid-template-columns: 1fr; grid-template-rows: auto auto auto auto; align-content: center; gap: 12px; }
+  .show h2 { font-size: 13vw; }
+  .show .frame { grid-column: 1; width: 70vw; }
+  .show .top { grid-row: 1; } .show .frame { grid-row: 2; } .show .bottom { grid-row: 3; margin-top: 0; } .show .cap { grid-row: 4; grid-column: 1; margin: 0 20px; text-align: center; justify-self: center; font-size: 1rem; }
+  .about { padding: 110px 20px; }
+  .about .tiles { grid-template-columns: 1fr; }
+  .about .wide { aspect-ratio: 4/3; }
+  .about .wide p { position: static; width: auto; margin-top: 12px; border-radius: var(--radius); }
+  .visit > img { position: relative; height: 70svh; }
+  .visit .card { position: relative; top: auto; margin: -80px 16px 0; width: auto; }
+  .visit-wrap { padding: 0 0 64px; }
+  .visit { min-height: 0; }
+  .strip { grid-template-columns: 1fr 1fr; height: auto; }
+  .strip img:first-child { grid-column: 1 / -1; aspect-ratio: 4/3; }
+  .strip img { aspect-ratio: 1; }
+  .field { display: block; padding: 72px 20px; }
+  .field figure { width: 120px; margin: 32px 0 0 auto; }
+  footer { grid-template-columns: 1fr; }
+  footer .ph { height: 50svh; }
+  footer .side { padding: 56px 20px 24px; }
+  footer nav a { font-size: 8vw; }
+  footer .blocks { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel > img { animation: none; transform: none; }
+  .show .frame img, .bar, .dish .more { transition: none; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<div class="concept-bar">
+  <span>Design concept for Anjappar Chettinad Canada. Sample photos, prices and hours.</span>
+  <nav aria-label="Concept options"><a href="../">All options</a><a href="./" aria-current="page">1 Mansion</a><a href="../noir/">2 Banana Leaf Noir</a><a href="../kolam/">3 Kolam</a></nav>
+</div>
+
+<header class="bar" id="bar" aria-label="Site">
+  <a class="mark" href="#top">Anjappar</a>
+  <nav aria-label="Sections"><a href="#menu">Menu</a><a href="#story">Since 1964</a><a href="#branches">Branches</a><a href="#catering">Catering</a></nav>
+  <button class="order" type="button" data-cart-open>Your order · <span data-cart-count>0</span></button>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="Anjappar Chettinad">
+    <div class="panel">
+      <img src="../img/mansion.jpg" alt="Courtyard of a Chettinad mansion with teak pillars and patterned Athangudi tile floor" width="1600" height="900" fetchpriority="high">
+      <a class="wordmark" href="#top"><b>Anjappar</b><span class="ta" lang="ta">அஞ்சப்பர் செட்டிநாடு</span></a>
+      <h1>Chettinad,<br>since 1964</h1>
+      <p class="lede">The Karaikudi kitchen that started in Chennai, now cooking in Scarborough, Mississauga and Brampton.</p>
+      <a class="btn light cta" href="#menu">Order for pickup or delivery</a>
+    </div>
+    <nav class="swatches" aria-label="Chapters">
+      <a class="sw-ochre" href="#menu">The menu<small>Order online</small></a>
+      <a class="sw-red" href="#story">Since 1964<small>Our story</small></a>
+      <a class="sw-green" href="#branches">Branches<small>Open now?</small></a>
+      <a class="sw-maroon" href="#catering">Catering<small>20 to 500 guests</small></a>
+      <a class="sw-teak" href="#order" data-cart-open>Your order<small><span data-cart-count>0</span> on the leaf</small></a>
+    </nav>
+  </section>
+
+  <section class="intro" aria-label="How we cook" data-chapter="bg">
+    <div class="pin"><p>Every masala is roasted and ground in our own kitchen each morning, the way Chettiar homes in Karaikudi have done it for a hundred years.</p></div>
+    <div class="pass" aria-hidden="false">
+      <figure class="p1"><img src="../assets/chettinad-mansion-colors.jpg" alt="Painted ceiling and coloured glass windows inside a Chettinad mansion" width="1200" height="1500" loading="lazy"><figcaption>A Chettinad mansion hall, Karaikudi</figcaption></figure>
+      <figure class="p2"><img src="../img/spices.jpg" alt="Dried red chillies, black pepper, star anise and kalpasi in brass bowls" width="1600" height="1000" loading="lazy"></figure>
+      <figure class="p3"><img src="../img/coffee.jpg" alt="Filter coffee in a brass tumbler and dabarah" width="900" height="900" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="menu" id="menu" aria-labelledby="menu-h" data-chapter="ochre">
+    <div class="menu-grid">
+      <div class="stick" aria-hidden="true"><img id="menu-a" src="../img/hero-chicken.jpg" alt=""><img id="menu-b" class="off" src="../img/hero-chicken.jpg" alt=""></div>
+      <div class="list">
+        <div data-reveal><h2 id="menu-h">The menu</h2>
+        <p>Order for pickup or delivery from any of our three branches. Spice is marked from one to five peppers; ask for it milder and the kitchen will listen.</p></div>
+        <div id="dishes"></div>
+        <noscript><p>Our full menu needs JavaScript to order online. Call your nearest branch to order by phone.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="show" id="pepper" aria-labelledby="pepper-h">
+    <div class="stage">
+      <h2 id="pepper-h" aria-label="Pepper first, then fire."><span class="top" style="display:block">Pepper first,</span></h2>
+      <div class="frame"><img src="../img/spices.jpg" alt="Chettinad spices up close: black pepper, red chillies, star anise and kalpasi" width="1200" height="1500" loading="lazy"></div>
+      <p class="h2-like bottom" aria-hidden="true" style="font-family:var(--font-display);font-size:clamp(3rem,7vw,7rem);line-height:1;margin:0;letter-spacing:-0.02em;grid-column:1/-1">then fire.</p>
+      <p class="cap">Black pepper, fennel, kalpasi and marathi mokku, roasted dry and ground in-house. Chilli comes last, and only as much as the dish needs.</p>
+    </div>
+    <span class="mk" style="top:20%" data-stage="1"></span>
+    <span class="mk" style="top:48%" data-stage="2"></span>
+    <span class="mk" style="top:74%" data-stage="3"></span>
+  </section>
+
+  <section class="about" id="story" aria-labelledby="story-h" data-chapter="red">
+    <div data-reveal>
+      <h2 id="story-h">Since 1964</h2>
+      <p class="lead">Anjappar began in Chennai in 1964, cooking the food of Chettinad: the dry country around Karaikudi, where merchant families built mansions of Burma teak and Athangudi tile, and ate better than anyone.</p>
+    </div>
+    <div class="tiles" data-reveal>
+      <figure class="wide" style="margin:0">
+        <img src="../assets/karaikkudi-chettinad-mansion-in-mm-street-wus04542.jpg" alt="Hall of a Chettinad mansion on MM Street, Karaikudi, with green pillars and woven mats" width="1600" height="1000" loading="lazy">
+        <p>The recipes travelled from those kitchens to Chennai, then to Singapore, London, New York and the GTA. The spice blends did not change on the way.</p>
+        <figcaption>A mansion on MM Street, Karaikudi</figcaption>
+      </figure>
+      <div>
+        <div class="tile" aria-hidden="true">
+          <svg viewBox="0 0 200 160" role="img" aria-label="Athangudi tile pattern">
+            <rect width="200" height="160" fill="#d6ad5c"/>
+            <g fill="#9e3328"><circle cx="50" cy="40" r="22"/><circle cx="150" cy="40" r="22"/><circle cx="50" cy="120" r="22"/><circle cx="150" cy="120" r="22"/></g>
+            <g fill="#2f5647"><path d="M100 10 L130 40 L100 70 L70 40Z"/><path d="M100 90 L130 120 L100 150 L70 120Z"/><path d="M10 80 L40 50 L70 80 L40 110Z" transform="translate(-10 0)"/><path d="M130 80 L160 50 L190 80 L160 110Z" transform="translate(10 0)"/></g>
+            <g fill="#efe9df"><circle cx="50" cy="40" r="8"/><circle cx="150" cy="40" r="8"/><circle cx="50" cy="120" r="8"/><circle cx="150" cy="120" r="8"/><circle cx="100" cy="80" r="14"/></g>
+            <circle cx="100" cy="80" r="5" fill="#24140f"/>
+          </svg>
+        </div>
+        <dl>
+          <div><dt>First kitchen</dt><dd>Chennai, 1964</dd></div>
+          <div><dt>Recipes from</dt><dd>Karaikudi</dd></div>
+          <div><dt>Karaikudi to Toronto</dt><dd>13,640 km</dd></div>
+          <div><dt>In the GTA</dt><dd>3 branches</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="branches" aria-labelledby="visit-h" data-chapter="green">
+    <img src="../assets/chettinad-manufacturing-athangudi-tiles-wus-04325.jpg" alt="Courtyard of an Athangudi tile workshop in Chettinad, with teak pillars and carved lions" width="1920" height="1280" loading="lazy">
+    <div class="visit-wrap">
+      <div class="card">
+        <h2 id="visit-h">Our branches</h2>
+        <div class="tabs" role="tablist" aria-label="Choose a branch"></div>
+        <div id="branch-panel" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="catering" aria-labelledby="cater-h" data-chapter="maroon">
+    <div class="strip" aria-hidden="false">
+      <img src="../img/biryani.jpg" alt="Mutton biryani on a banana leaf" width="800" height="600" loading="lazy">
+      <img src="../img/meals.jpg" alt="A full Tamil meal on a banana leaf" width="800" height="600" loading="lazy">
+      <img src="../img/idiyappam.jpg" alt="Idiyappam with Chettinad chicken curry" width="800" height="600" loading="lazy">
+    </div>
+    <div class="field">
+      <div class="txt" data-reveal>
+        <h2 id="cater-h">Catering</h2>
+        <p class="stmt">Weddings, poojas and office lunches for 20 to 500 guests, served on the leaf. <a href="mailto:?subject=Catering%20enquiry%20for%20Anjappar%20Canada&amp;body=Date%3A%0AGuests%3A%0ABranch%20nearest%20you%3A%0AVeg%20%2F%20non-veg%3A">Tell us the date</a> and we will plan the menu with you.</p>
+        <p class="small">Full banana leaf service, buffet trays or boxed meals. We reply within one working day.</p>
+      </div>
+      <figure><img src="../assets/athangudi-tiles-01.jpg" alt="Stacks of hand-made Athangudi tiles" width="600" height="750" loading="lazy"><figcaption>Athangudi tiles, made by hand in Chettinad</figcaption></figure>
+    </div>
+  </section>
+</main>
+
+<footer id="order" data-chapter="teak">
+  <div class="ph"><img src="../img/hero-chicken.jpg" alt="Chettinad pepper chicken in a brass kadai" width="1200" height="1200" loading="lazy"></div>
+  <div class="side">
+    <div class="fmark">Anjappar Chettinad Canada<span class="ta" lang="ta">அஞ்சப்பர் செட்டிநாடு</span></div>
+    <nav aria-label="Footer"><ul>
+      <li><a href="#menu">The menu</a></li><li><a href="#story">Since 1964</a></li><li><a href="#branches">Branches</a></li><li><a href="#catering">Catering</a></li><li><a href="#order" data-cart-open>Your order</a></li>
+    </ul></nav>
+    <div class="blocks">
+      <p>Scarborough · 3090 Eglinton Ave E<br>Mississauga · 4310 Sherwoodtowne Blvd<br>Brampton · 1 Bartley Bull Pkwy</p>
+      <p>Pickup and delivery, every day.<br>Prices in Canadian dollars, plus 13% HST.</p>
+    </div>
+    <p class="legal">Design concept by Mi Media Labs for Anjappar Chettinad Canada, not the live site. Pictures: <a href="https://commons.wikimedia.org/w/index.php?curid=146045904">“Chettinad mansion colors”</a> by Kvenkat07, CC0; <a href="https://commons.wikimedia.org/w/index.php?curid=174320099">“Karaikkudi-Chettinad Mansion in MM Street”</a> and <a href="https://commons.wikimedia.org/w/index.php?curid=184240038">“Chettinad, manufacturing Athangudi tiles”</a> by Rainer Halama, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=201725644">“Athangudi tiles 01”</a> by Saif Arash, CC BY-SA 4.0; all via Wikimedia Commons.</p>
+  </div>
+</footer>
+
+<script src="../shared/data.js"></script>
+<script src="../shared/cart.js"></script>
+<script src="../shared/motion.js"></script>
+<script>
+AJCart.init({ key: 'aj-mansion', imgBase: '../img/' });
+
+/* ---- menu list, grouped by category ---- */
+(function () {
+  const host = document.getElementById('dishes');
+  const cats = [...new Set(AJ.menu.map((d) => d.cat))];
+  host.innerHTML = cats.map((c) => `<h3>${c}</h3><ul class="dishes">` + AJ.menu.filter((d) => d.cat === c).map((d) => `
+    <li class="dish" data-id="${d.id}" data-img="${d.img}">
+      <button class="nm" type="button" aria-expanded="false">${d.name}<span class="ta" lang="ta">${d.ta}</span></button>
+      <span class="pr">${AJ.money(d.price)}</span>
+      <button class="add" type="button" data-add="${d.id}" aria-label="Add ${d.name} to your order">Add</button>
+      <div class="more"><div><p>${d.desc}</p><span class="heat">${d.spice ? 'Spice ' + d.spice + ' of 5' : 'No spice'}${d.veg ? ' · Vegetarian' : ''}</span></div></div>
+    </li>`).join('') + '</ul>').join('');
+  const a = document.getElementById('menu-a'), b = document.getElementById('menu-b');
+  let front = a, cur = 'hero-chicken';
+  function show(img) {
+    if (img === cur) return; cur = img;
+    const back = front === a ? b : a;
+    back.src = '../img/' + img + '.jpg'; back.classList.remove('off'); front.classList.add('off'); front = back;
+  }
+  function activate(li) {
+    host.querySelectorAll('.dish.active').forEach((x) => { if (x !== li) { x.classList.remove('active'); x.querySelector('.nm').setAttribute('aria-expanded', 'false'); } });
+    li.classList.add('active'); li.querySelector('.nm').setAttribute('aria-expanded', 'true'); show(li.dataset.img);
+  }
+  host.addEventListener('mouseover', (e) => { const li = e.target.closest('.dish'); if (li) activate(li); });
+  host.addEventListener('focusin', (e) => { const li = e.target.closest('.dish'); if (li) activate(li); });
+  host.addEventListener('click', (e) => { const n = e.target.closest('.nm'); if (n) activate(n.closest('.dish')); });
+  const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting && !matchMedia('(hover: hover)').matches) activate(en.target); }), { rootMargin: '-45% 0px -50% 0px' });
+  host.querySelectorAll('.dish').forEach((li) => io.observe(li));
+  activate(host.querySelector('.dish'));
+})();
+
+/* ---- showcase stages ---- */
+(function () {
+  const s = document.getElementById('pepper');
+  const io = new IntersectionObserver((es) => es.forEach((en) => {
+    if (!en.isIntersecting) return;
+    const n = +en.target.dataset.stage; s.classList.toggle('s2', n === 2); s.classList.toggle('s3', n === 3);
+  }), { rootMargin: '-50% 0px -50% 0px' });
+  s.querySelectorAll('.mk').forEach((m) => io.observe(m));
+})();
+
+/* ---- branches: live open/closed + order from here ---- */
+(function () {
+  const tabs = document.querySelector('.tabs'), panel = document.getElementById('branch-panel');
+  tabs.innerHTML = AJ.branches.map((b, i) => `<button type="button" role="tab" id="tab-${b.id}" aria-selected="${i === 0}" data-b="${b.id}">${b.name}</button>`).join('');
+  function draw(id) {
+    const b = AJ.branches.find((x) => x.id === id), st = AJ.status();
+    tabs.querySelectorAll('button').forEach((t) => t.setAttribute('aria-selected', t.dataset.b === id));
+    panel.setAttribute('aria-labelledby', 'tab-' + id);
+    panel.innerHTML = `<address>${b.street}<br>${b.city}</address>
+      <p class="now ${st.open ? 'open' : ''}">${st.text}</p>
+      <table><tbody>${AJ.hoursRows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table>
+      <a class="dir" href="${b.map}" target="_blank" rel="noopener">Directions to ${b.name}</a>
+      <button class="btn" type="button" data-order-from="${b.id}">Order from ${b.name}</button>`;
+  }
+  tabs.addEventListener('click', (e) => { const t = e.target.closest('[data-b]'); if (t) draw(t.dataset.b); });
+  tabs.addEventListener('keydown', (e) => {
+    const all = [...tabs.querySelectorAll('button')], i = all.indexOf(document.activeElement);
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = all[(i + (e.key === 'ArrowRight' ? 1 : all.length - 1)) % all.length]; n.focus(); draw(n.dataset.b); }
+  });
+  panel.addEventListener('click', (e) => { const o = e.target.closest('[data-order-from]'); if (o) { AJCart.state.branch = o.dataset.orderFrom; localStorage.setItem('aj-mansion', JSON.stringify(AJCart.state)); document.getElementById('menu').scrollIntoView(); } });
+  draw(AJ.branches[0].id);
+})();
+
+/* ---- fixed bar takes the colour of the chapter beneath it ---- */
+(function () {
+  const bar = document.getElementById('bar'), root = getComputedStyle(document.documentElement);
+  const col = { bg: ['--bg', '--ink'], ochre: ['--ochre', '--ochre-ink'], red: ['--red', '--red-ink'], green: ['--green', '--green-ink'], maroon: ['--maroon', '--maroon-ink'], teak: ['--teak', '--teak-ink'] };
+  const secs = [...document.querySelectorAll('[data-chapter]')];
+  const hero = document.querySelector('.hero');
+  function tick() {
+    bar.classList.toggle('show', hero.getBoundingClientRect().bottom < 0);
+    const y = 40; let ch = 'bg';
+    for (const s of secs) { const r = s.getBoundingClientRect(); if (r.top <= y && r.bottom > y) { ch = s.dataset.chapter; break; } }
+    bar.style.setProperty('--bar-bg', root.getPropertyValue(col[ch][0])); bar.style.setProperty('--bar-ink', root.getPropertyValue(col[ch][1]));
+  }
+  addEventListener('scroll', tick, { passive: true }); tick();
+})();
+</script>
+</body>
+</html>

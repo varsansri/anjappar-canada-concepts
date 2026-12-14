@@ -1,0 +1,11 @@
+/* Concept strip (marks this as a design concept and links the three options) + entrance motion states */
+.concept-bar { display: flex; justify-content: space-between; gap: 16px; align-items: center; flex-wrap: wrap;
+  padding: 10px var(--margin, 24px); font-family: var(--font-text, system-ui); font-size: 0.875rem; line-height: 1.4;
+  background: var(--concept-bg, #111); color: var(--concept-ink, #f2efe8); position: relative; z-index: 50; }
+.concept-bar a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.concept-bar nav { display: flex; gap: 16px; flex-wrap: wrap; }
+.concept-bar a[aria-current] { text-decoration-thickness: 2px; font-weight: 600; }
+.js .rv { opacity: 0; transform: translateY(24px); transition: opacity 700ms cubic-bezier(.22,1,.36,1), transform 700ms cubic-bezier(.22,1,.36,1); }
+.js .rv.is-in { opacity: 1; transform: none; }
+.no-motion .rv { opacity: 1 !important; transform: none !important; }
+.ta { font-family: 'Noto Serif Tamil', 'Nirmala UI', 'Latha', serif; }

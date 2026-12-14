@@ -1,0 +1,9 @@
+.taste-skill/
+.chrome-*/
+pdf-check/
+*-desktop.png
+*-mobile.png
+*-mobile-real.png
+overview-*.png
+__pycache__/
+
