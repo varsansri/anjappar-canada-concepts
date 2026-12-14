@@ -271,3 +271,9 @@ input, select, textarea, button { font: inherit; }
   .slide .acts .btn { padding: 0 18px; }
   .promo::after { inset: 22% 0 0; }
 }
+@media (max-width: 860px) {
+  .ship-tile { padding: 18px 14px; justify-content: center; }
+  .ship-tile p { display: none; }
+  .ship-tile h3 { font-size: 1.375rem; }
+  .ship-tile svg { width: 44px; height: 44px; }
+}

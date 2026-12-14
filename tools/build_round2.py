@@ -13,15 +13,15 @@ ICON_PREV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7
 ICON_NEXT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 THEMES = {
-    "silk": {
-        "name": "Kanjivaram Silk", "n": 4,
+    "ivory": {
+        "name": "Ivory and Maroon", "n": 4,
         "fonts": "family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&family=Hind+Madurai:wght@400;500;600;700",
         "slides": ["hero-chicken", "p-gift-box", "meals"], "promos": ["mutton-sukka", "p-gift-box"],
         "story": "../assets/chettinad-mansion-colors.jpg",
     },
-    "tanjore": {
-        "name": "Tanjore Gold", "n": 5,
-        "fonts": "family=Rozha+One&family=Catamaran:wght@400;500;600;700",
+    "teak": {
+        "name": "Teak and Brass", "n": 5,
+        "fonts": "family=Marcellus&family=Catamaran:wght@400;500;600;700",
         "slides": ["mutton-sukka", "p-pepper-masala", "biryani"], "promos": ["crab", "p-athirasam"],
         "story": "../img/mansion.jpg",
     },
@@ -33,7 +33,7 @@ THEMES = {
     },
 }
 
-OPTIONS = [("silk", "4 Kanjivaram Silk"), ("tanjore", "5 Tanjore Gold"), ("market", "6 Banana Leaf Market")]
+OPTIONS = [("ivory", "4 Ivory and Maroon"), ("teak", "5 Teak and Brass"), ("market", "6 Banana Leaf Market")]
 
 
 def page(slug: str, t: dict) -> str:

@@ -4,8 +4,8 @@ Responsive design concepts for review. Round 2 (options 4 to 6) is one homepage 
 
 | Concept | Website | PDF |
 | --- | --- | --- |
-| Kanjivaram Silk | [Open](https://varsansri.github.io/anjappar-canada-concepts/silk/) | [Download](https://varsansri.github.io/anjappar-canada-concepts/pdf/silk.pdf) |
-| Tanjore Gold | [Open](https://varsansri.github.io/anjappar-canada-concepts/tanjore/) | [Download](https://varsansri.github.io/anjappar-canada-concepts/pdf/tanjore.pdf) |
+| Ivory and Maroon | [Open](https://varsansri.github.io/anjappar-canada-concepts/ivory/) | [Download](https://varsansri.github.io/anjappar-canada-concepts/pdf/ivory.pdf) |
+| Teak and Brass | [Open](https://varsansri.github.io/anjappar-canada-concepts/teak/) | [Download](https://varsansri.github.io/anjappar-canada-concepts/pdf/teak.pdf) |
 | Banana Leaf Market | [Open](https://varsansri.github.io/anjappar-canada-concepts/market/) | [Download](https://varsansri.github.io/anjappar-canada-concepts/pdf/market.pdf) |
 
 Round 1, kept for reference:

@@ -1,0 +1,29 @@
+:root {
+  --bg: #f7f1e6; --surface: #efe6d6; --ink: #2a1a12; --muted: #5f4b3e;
+  --accent: #7a1424; --accent-ink: #ffffff; --accent-hover: #631020; --focus: #0d4a52;
+  --brass: #94661c; --peacock: #0d4a52;
+  --card-bg: #fffbf4; --card-ink: #2a1a12; --card-muted: #6a5546; --price: #7a1424; --heat: #b5371f;
+  --radius: 0px; --btn-radius: 0px; --gap: 22px; --sec-gap: 80px; --margin: 24px;
+  --font-display: 'Bodoni Moda', 'Didot', serif; --display-weight: 600; --display-track: -0.01em;
+  --font-text: 'Hind Madurai', system-ui, sans-serif;
+  --bar-bg: #fffbf4; --bar-ink: #2a1a12; --service-bg: #0d4a52; --service-ink: #f3ece0;
+  --field-line: #cdbfa8; --field-bg: #fffbf4; --placeholder: #7a6656; --tab-line: #cdbfa8;
+  --story-bg: #0d4a52; --story-ink: #f3ece0; --form-bg: #fffbf4; --form-ink: #2a1a12;
+  --foot-bg: #0b3a40; --foot-ink: #eef2ee; --flag-bg: #0d4a52; --flag-ink: #ffffff; --ctrl-bg: rgba(20,10,6,.45);
+  --done-bg: #efe6d6; --alt-hover: rgba(122,20,36,.08); --open: #2f8a4c;
+}
+.ta { font-family: 'Hind Madurai', sans-serif; }
+.topbar { box-shadow: 0 1px 0 #e4d8c4; }
+.logo b { color: var(--accent); }
+.mainnav a:hover { color: var(--accent); }
+.slider { background: #fffbf4; color: var(--ink); }
+.slide h1, .slide h2 { color: var(--ink); }
+.slide .btn.alt { color: var(--accent); }
+.card-name { font-family: var(--font-display); font-weight: 600; }
+.cat-name { font-family: var(--font-display); font-size: 1.1875rem; }
+.story h2, .story dd { color: #f3ece0; }
+.story .txt { gap: 18px; }
+.ship-tile { --ship-bg: #7a1424; --ship-ink: #fff; }
+.foot .brand b { color: #fff; }
+.price { color: var(--price); }
+.card:hover { box-shadow: 0 12px 30px rgba(42,26,18,.12); }

@@ -1,0 +1,29 @@
+:root {
+  --bg: #18110c; --surface: #241912; --ink: #f3e7d3; --muted: #cdb89a;
+  --accent: #c9a052; --accent-ink: #18110c; --accent-hover: #dbb466; --focus: #e8c77d;
+  --card-bg: #221812; --card-ink: #f3e7d3; --card-muted: #c4ae90; --price: #dcb768; --heat: #e0703a;
+  --radius: 4px; --btn-radius: 3px; --gap: 22px; --sec-gap: 80px; --margin: 24px;
+  --font-display: 'Marcellus', Georgia, serif; --display-weight: 400; --display-track: 0.01em;
+  --font-text: 'Catamaran', system-ui, sans-serif;
+  --bar-bg: #120c08; --bar-ink: #f3e7d3; --service-bg: #2a1d14; --service-ink: #ecdcc2;
+  --field-line: #5a4632; --field-bg: #120c08; --placeholder: #b39d80; --tab-line: #5a4632;
+  --story-bg: #241912; --story-ink: #f3e7d3; --form-bg: #221812; --form-ink: #f3e7d3;
+  --foot-bg: #0f0a07; --foot-ink: #ecdcc2; --flag-bg: #c9a052; --flag-ink: #18110c; --ctrl-bg: rgba(0,0,0,.5);
+  --done-bg: #2f2218; --alt-hover: rgba(201,160,82,.12); --open: #6fcf8f;
+}
+.ta { font-family: 'Catamaran', sans-serif; }
+::selection { background: var(--accent); color: #18110c; }
+.logo b { color: var(--accent); font-size: 1.875rem; }
+.mainnav a:hover { color: var(--accent); }
+h1, h2, h3 { color: #f6ead6; }
+.slider { background: #241912; color: var(--ink); }
+.slide h1, .slide h2 { color: #f6ead6; }
+.slide .btn.alt { color: var(--accent); }
+.promo h2 { color: #f6ead6; }
+.card-name { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; }
+.cat-name { font-family: var(--font-display); font-weight: 400; font-size: 1.1875rem; color: #f6ead6; }
+.card:hover { box-shadow: 0 14px 34px rgba(0,0,0,.45); }
+.ship-tile { --ship-bg: #c9a052; --ship-ink: #18110c; }
+.ship-tile h3 { color: #18110c; }
+.story h2 { color: var(--accent); }
+.foot .brand b, .foot h2 { color: var(--accent); }
