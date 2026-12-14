@@ -57,7 +57,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 800; letter-spacing:
 .sq { position: absolute; left: 50%; top: clamp(220px, 34svh, 360px); width: clamp(220px, 19vw, 300px); aspect-ratio: 1; transform: translate(-50%, -50%); z-index: 1; overflow: hidden; }
 .sq img { width: 100%; height: 100%; object-fit: cover; animation: breathe 9s ease-in-out infinite alternate; }
 @keyframes breathe { from { transform: scale(1.0); } to { transform: scale(1.08); } }
-.hero .say { position: absolute; left: 50%; transform: translateX(-50%); top: calc(clamp(220px, 34svh, 360px) + clamp(110px, 9.5vw, 150px) + 70px); width: min(36ch, 90vw); text-align: center; z-index: 2; }
+.hero .say { position: absolute; left: 50%; transform: translateX(-50%); top: calc(clamp(220px, 34svh, 360px) + clamp(110px, 9.5vw, 150px) + 70px); width: min(44ch, 90vw); text-align: center; z-index: 2; }
 .hero .say p { margin: 0; font-size: clamp(1.1875rem, 1rem + .5vw, 1.375rem); line-height: 1.35; }
 .hero .say .fact { margin-top: 20px; font-size: 1.0625rem; color: var(--muted); }
 .hero .say .fact b { color: var(--ink); font-weight: 500; }
@@ -118,7 +118,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 800; letter-spacing:
 .about .side dl { margin: 0; display: grid; gap: 14px; font-size: 0.9375rem; }
 .about .side dd { margin: 0; color: var(--muted); }
 .about .txt { grid-column: 3 / 13; }
-.about .txt p { font-size: clamp(1.5rem, 2.5vw, 2.25rem); line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 1.1em; color: var(--muted); }
+.about .txt p { font-size: clamp(1.375rem, 2vw, 1.875rem); line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 1.1em; color: var(--muted); }
 .about .txt p b { color: var(--ink); font-weight: 500; }
 .about .txt img { float: left; width: 3.6em; height: 3.6em; object-fit: cover; margin: .12em .5em 0 0; }
 
@@ -154,10 +154,10 @@ footer .big { font-family: var(--font-display); font-weight: 900; font-size: 27v
 
 /* ---------- phone ---------- */
 @media (max-width: 860px) {
-  .hero { height: 100svh; min-height: 640px; }
+  .hero { height: calc(100svh - 64px); min-height: 600px; }
   .top-row { grid-template-columns: 1fr auto; }
-  .top-row > a.tlink { display: none; }
-  .top-row .wm { text-align: left; }
+  .top-row .wm, .top-row > a.tlink { display: none; }
+  .top-row { grid-template-columns: 1fr; }
   .band, .sq { top: 30%; }
   .line { font-size: 34vw; }
   .sq { width: 46vw; }
@@ -180,7 +180,7 @@ footer .big { font-family: var(--font-display); font-weight: 900; font-size: 27v
   .panels figure:nth-child(1) { grid-area: a; } .panels figure:nth-child(2) { grid-area: b; } .panels figure:nth-child(3) { grid-area: c; } .panels figure:nth-child(4) { grid-area: d; }
   .panels .t { font-size: 1.25rem; padding: 16px 18px 24px 16px; }
   .about { display: block; padding: 120px 20px; }
-  .about .txt p { font-size: 1.375rem; line-height: 1.25; }
+  .about .txt p { font-size: 1.25rem; line-height: 1.3; }
   .about .txt img { width: 4.6em; height: 4.6em; }
   .about .side { display: contents; }
   .about .side dl { grid-template-columns: repeat(3, 1fr); font-size: 0.8125rem; margin-top: 32px; }
@@ -240,7 +240,7 @@ footer .big { font-family: var(--font-display); font-weight: 900; font-size: 27v
       <p>The rice is seeraga samba, the oil is cold-pressed sesame, and the leaf comes in fresh.</p>
       <p>That is how Anjappar has cooked since 1964 in Chennai, and how we cook in the GTA today.</p>
     </div>
-    <figure data-reveal data-reveal-self><img src="../img/meals.jpg" alt="A full Tamil meal served on a banana leaf" width="1200" height="960" loading="lazy"><figcaption>The banana leaf meal, served every day</figcaption></figure>
+    <figure data-reveal data-reveal-self><img src="../img/prawn.jpg" alt="Karaikudi prawn masala in a black clay pot" width="1200" height="960" loading="lazy"><figcaption>Karaikudi prawn masala, in clay</figcaption></figure>
   </section>
 
   <section class="menu" id="menu" aria-labelledby="menu-h">
@@ -276,7 +276,7 @@ footer .big { font-family: var(--font-display); font-weight: 900; font-size: 27v
       <dl><div><dt>Began</dt><dd>Chennai, 1964</dd></div><div><dt>Recipes from</dt><dd>Karaikudi, Chettinad</dd></div><div><dt>In Canada</dt><dd>Three GTA branches</dd></div></dl>
     </div>
     <div class="txt" data-reveal>
-      <p><img src="../assets/chettinad-mansion-colors.jpg" alt="Painted hall of a Chettinad mansion" width="300" height="300" loading="lazy"><b>Anjappar</b> started as one dining room in Chennai in 1964, cooking the food of Chettinad, the merchant country around Karaikudi. The kitchens of those mansions fed big families every day, and they cooked with more pepper, more patience and more care than anyone around them.</p>
+      <p><img src="../assets/chettinad-mansion-colors.jpg" alt="Painted hall of a Chettinad mansion" width="300" height="300" loading="lazy"><b>Anjappar</b> started as one dining room in Chennai in 1964, cooking the food of Chettinad, the merchant country around Karaikudi. Those mansion kitchens cooked with more pepper and more patience than anyone around them.</p>
       <p>Sixty years later the dining rooms are in Singapore, London, New York and the GTA, and the spice blends are still made the same way.</p>
     </div>
   </section>
