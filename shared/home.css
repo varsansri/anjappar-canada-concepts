@@ -277,3 +277,30 @@ input, select, textarea, button { font: inherit; }
   .ship-tile h3 { font-size: 1.375rem; }
   .ship-tile svg { width: 44px; height: 44px; }
 }
+
+/* hero variants: wide (photo with a panel over it) and full (full-screen photo, centred words) */
+.hero-wide, .hero-full { grid-template-columns: 1fr; }
+.hero-wide .slider { min-height: 560px; }
+.hero-wide .slide, .hero-full .slide { grid-template-columns: 1fr; }
+.hero-wide .slide .pic, .hero-full .slide .pic { position: absolute; inset: 0; }
+.hero-wide .slide .copy { position: relative; align-self: center; margin-left: 48px; max-width: 520px; padding: 40px; background: var(--panel-bg, var(--bg)); }
+.hero-full { padding-top: 0; }
+.hero-full .slider { min-height: min(80vh, 780px); border-radius: 0; }
+.hero-full .slide .pic::after { content: ""; position: absolute; inset: 0; background: rgba(12, 8, 5, .58); }
+.hero-full .slide .copy { position: relative; align-items: center; justify-content: center; text-align: center; padding: 0 24px 64px; }
+.hero-full .slide h1, .hero-full .slide h2 { font-size: clamp(2.5rem, 1.4rem + 3.4vw, 4.75rem); max-width: 16ch; }
+.hero-full .slide p { margin: 0 auto; font-size: 1.1875rem; }
+.hero-full .slide .acts { justify-content: center; }
+.hero-full .slider .ctrl { left: 50%; right: auto; transform: translateX(-50%); bottom: 28px; }
+.promo-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); padding-top: var(--gap); }
+@media (max-width: 860px) {
+  .hero-wide .slide, .hero-full .slide { grid-template-rows: none; }
+  .hero-wide .slide .pic, .hero-full .slide .pic { grid-row: auto; }
+  .hero-wide .slider { height: 620px; }
+  .hero-wide .slide .copy { grid-row: auto; align-self: end; margin: 0 12px 72px; padding: 22px 18px; }
+  .hero-full .slider { height: 640px; }
+  .hero-full .slide .copy { grid-row: auto; justify-content: center; padding: 0 20px 80px; }
+  .hero-full .slide h1, .hero-full .slide h2 { font-size: 2.25rem; }
+  .hero-full .slider .ctrl { left: 50%; }
+  .promo-row { grid-template-columns: 1fr; }
+}

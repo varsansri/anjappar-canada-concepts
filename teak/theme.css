@@ -2,7 +2,7 @@
   --bg: #18110c; --surface: #241912; --ink: #f3e7d3; --muted: #cdb89a;
   --accent: #c9a052; --accent-ink: #18110c; --accent-hover: #dbb466; --focus: #e8c77d;
   --card-bg: #221812; --card-ink: #f3e7d3; --card-muted: #c4ae90; --price: #dcb768; --heat: #e0703a;
-  --radius: 4px; --btn-radius: 3px; --gap: 22px; --sec-gap: 80px; --margin: 24px;
+  --radius: 4px; --btn-radius: 3px; --gap: 22px; --sec-gap: 88px; --margin: 24px;
   --font-display: 'Marcellus', Georgia, serif; --display-weight: 400; --display-track: 0.01em;
   --font-text: 'Catamaran', system-ui, sans-serif;
   --bar-bg: #120c08; --bar-ink: #f3e7d3; --service-bg: #2a1d14; --service-ink: #ecdcc2;
@@ -13,17 +13,43 @@
 }
 .ta { font-family: 'Catamaran', sans-serif; }
 ::selection { background: var(--accent); color: #18110c; }
+html { scrollbar-color: #5a4632 #18110c; }
 .logo b { color: var(--accent); font-size: 1.875rem; }
 .mainnav a:hover { color: var(--accent); }
 h1, h2, h3 { color: #f6ead6; }
-.slider { background: #241912; color: var(--ink); }
-.slide h1, .slide h2 { color: #f6ead6; }
-.slide .btn.alt { color: var(--accent); }
+.slider { color: #f6ead6; }
+.slide h1, .slide h2 { color: #fff6e6; }
+.slide .btn.alt { color: #fff6e6; }
 .promo h2 { color: #f6ead6; }
+.sec-head h2 { font-size: clamp(2.125rem, 1.4rem + 2vw, 3.25rem); }
 .card-name { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; }
 .cat-name { font-family: var(--font-display); font-weight: 400; font-size: 1.1875rem; color: #f6ead6; }
 .card:hover { box-shadow: 0 14px 34px rgba(0,0,0,.45); }
 .ship-tile { --ship-bg: #c9a052; --ship-ink: #18110c; }
 .ship-tile h3 { color: #18110c; }
-.story h2 { color: var(--accent); }
 .foot .brand b, .foot h2 { color: var(--accent); }
+
+/* restaurant first: dishes in a sideways row of tall cards */
+#dishes-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 3 * var(--gap)) / 4.3); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; overscroll-behavior-x: contain; }
+#dishes-grid .card { scroll-snap-align: start; }
+#dishes-grid .card-media { aspect-ratio: 4/5; }
+
+/* story set over the mansion photograph */
+.story { display: block; position: relative; min-height: 560px; }
+.story figure { position: absolute; inset: 0; min-height: 0; }
+.story figure::after { content: ""; position: absolute; inset: 0; background: rgba(16, 10, 6, .62); }
+.story figcaption { z-index: 1; left: auto; right: 12px; }
+.story .txt { position: relative; z-index: 1; max-width: 640px; padding: 72px 56px; }
+.story h2 { color: var(--accent); font-size: clamp(2.5rem, 1.6rem + 2.4vw, 4rem); }
+
+/* categories and pantry: tall pictures, three across */
+.cats .cat-media { aspect-ratio: 3/4; }
+#best { grid-template-columns: repeat(3, 1fr); }
+#best .card-media { aspect-ratio: 1; }
+
+@media (max-width: 860px) {
+  #dishes-grid { grid-auto-columns: 72%; }
+  .story { min-height: 0; }
+  .story .txt { padding: 40px 22px; }
+  #best { grid-template-columns: 1fr 1fr; }
+}

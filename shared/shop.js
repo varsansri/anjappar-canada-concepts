@@ -6,17 +6,17 @@
   AJ.menu.forEach((d) => { d.kind = d.kind || 'dish'; if (remap[d.id]) d.img = remap[d.id]; });
 
   const shop = [
-    ['p-pepper-masala', 'Masalas', 'Pepper chicken masala', 'மிளகு கோழி மசாலா', '200 g', 8.99, 'The blend behind our pepper chicken: Tellicherry pepper, fennel and kalpasi, roasted and stone-ground.', true],
-    ['p-biryani-masala', 'Masalas', 'Biryani masala', 'பிரியாணி மசாலா', '200 g', 8.99, 'Whole spices roasted for seeraga samba biryani. One pack makes four family pots.', true],
-    ['p-sambar-powder', 'Masalas', 'Sambar powder', 'சாம்பார் பொடி', '500 g', 10.99, 'Coriander, red chilli, toor dal and fenugreek, ground coarse the Chettinad way.', false],
-    ['p-idli-podi', 'Masalas', 'Idli podi with sesame', 'இட்லி பொடி', '250 g', 7.49, 'Roasted lentils, chilli and sesame. Mix with gingelly oil for idli and dosa.', true],
-    ['p-kuzhambu-paste', 'Ready to cook', 'Chettinad kuzhambu paste', 'செட்டிநாடு குழம்பு', '300 g', 9.99, 'Add chicken or vegetables and water. Dinner for four in twenty-five minutes.', false],
-    ['p-mango-pickle', 'Pickles', 'Cut mango pickle', 'மாங்காய் ஊறுகாய்', '300 g', 9.49, 'Raw mango pieces in sesame oil, chilli and mustard, aged in the jar for a month.', true],
-    ['p-mango-thokku', 'Pickles', 'Mango thokku', 'மாங்காய் தொக்கு', '300 g', 8.49, 'Grated raw mango cooked down with chilli and mustard until it turns jammy.', false],
-    ['p-athirasam', 'Sweets and snacks', 'Athirasam', 'அதிரசம்', '10 pieces', 12.99, 'The Chettinad festival sweet: rice flour and jaggery, fried soft at the centre.', true],
-    ['p-murukku', 'Sweets and snacks', 'Kara murukku', 'கார முறுக்கு', '250 g', 6.99, 'Crisp rice and urad spirals with chilli and ajwain. Tea-time in a tin.', false],
-    ['p-seepu-seedai', 'Sweets and snacks', 'Seepu seedai', 'சீப்பு சீடை', '200 g', 6.99, 'Comb-pressed rice rings, a Chettinad Deepavali snack, crunchy and light.', false],
-    ['p-gift-box', 'Gift boxes', 'Chettinad spice box', 'அஞ்சறைப் பெட்டி', '7 masalas', 59.0, 'A steel anjarai petti filled with our seven everyday masalas. The gift every new kitchen needs.', true]
+    ['p-pepper-masala', 'Masalas', 'Pepper chicken masala', 'மிளகு கோழி மசாலா', '200 g', 8.99, 'Spice blend for Chettinad pepper chicken: black pepper, fennel and curry leaf.', true],
+    ['p-biryani-masala', 'Masalas', 'Biryani masala', 'பிரியாணி மசாலா', '200 g', 8.99, 'Whole-spice blend for chicken or mutton biryani.', true],
+    ['p-sambar-powder', 'Masalas', 'Sambar powder', 'சாம்பார் பொடி', '500 g', 10.99, 'Coriander, red chilli, toor dal and fenugreek, coarsely ground.', false],
+    ['p-idli-podi', 'Masalas', 'Idli podi with sesame', 'இட்லி பொடி', '250 g', 7.49, 'Lentil, chilli and sesame powder. Mix with sesame oil for idli and dosa.', true],
+    ['p-kuzhambu-paste', 'Ready to cook', 'Chettinad kuzhambu paste', 'செட்டிநாடு குழம்பு', '300 g', 9.99, 'Paste for Chettinad kuzhambu. Add chicken or vegetables and water.', false],
+    ['p-mango-pickle', 'Pickles', 'Cut mango pickle', 'மாங்காய் ஊறுகாய்', '300 g', 9.49, 'Raw mango pieces in sesame oil, chilli and mustard.', true],
+    ['p-mango-thokku', 'Pickles', 'Mango thokku', 'மாங்காய் தொக்கு', '300 g', 8.49, 'Grated raw mango cooked with chilli and mustard.', false],
+    ['p-athirasam', 'Sweets and snacks', 'Athirasam', 'அதிரசம்', '10 pieces', 12.99, 'Rice flour and jaggery sweet, made for festivals in Chettinad.', true],
+    ['p-murukku', 'Sweets and snacks', 'Kara murukku', 'கார முறுக்கு', '250 g', 6.99, 'Crisp rice and urad dal spirals with chilli and ajwain.', false],
+    ['p-seepu-seedai', 'Sweets and snacks', 'Seepu seedai', 'சீப்பு சீடை', '200 g', 6.99, 'Fried rice-flour rings, a Deepavali snack in Chettinad homes.', false],
+    ['p-gift-box', 'Gift boxes', 'Chettinad spice box', 'அஞ்சறைப் பெட்டி', '7 masalas', 59.0, 'A steel anjarai petti filled with seven everyday masalas.', true]
   ].map(([id, cat, name, ta, size, price, desc, best]) => ({ id, kind: 'shop', cat, name, ta, size, price, desc, best, img: id === 'p-kuzhambu-paste' ? 'spices' : id, spice: 0, veg: true }));
 
   const feasts = [
@@ -25,7 +25,7 @@
     { id: 'veg-feast-4', kind: 'feast', cat: 'Family feasts', name: 'Vegetarian feast for 4', ta: 'சைவ விருந்து', size: 'Serves 4', price: 69.95, img: 'meals', spice: 2, veg: true,
       desc: 'Banana leaf meals for four with poondu kuzhambu, gobi 65, two poriyal and payasam.' },
     { id: 'biryani-tray', kind: 'feast', cat: 'Family feasts', name: 'Biryani party tray', ta: 'பிரியாணி தட்டு', size: 'Serves 10', price: 129.95, img: 'biryani', spice: 3, veg: false,
-      desc: 'Mutton biryani for ten with brinjal curry, raita and boiled eggs, packed hot.' }
+      desc: 'Mutton biryani for ten with brinjal curry, raita and boiled eggs.' }
   ];
   AJ.menu.push(...shop, ...feasts);
   AJ.shop = shop; AJ.feasts = feasts;
@@ -125,7 +125,7 @@ window.AJHome = (function () {
     fill('#cats', AJ.cats.map((c) => `<a class="cat" href="${c.href || '#shop'}" data-cat-link="${esc(c.name)}"><span class="cat-media"><img src="${img}${c.img}.jpg" alt="" width="400" height="300" loading="lazy"></span><span class="cat-name">${c.name}</span><span class="cat-note">${c.note}</span></a>`).join(''));
     fill('#best', AJ.shop.map((d) => card(d)).join('') + `<a class="card ship-tile" href="#shop" data-filter-go="Gift boxes">
       <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 20h32v24H6zM38 28h10l8 9v7H38z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="16" cy="46" r="5" fill="currentColor"/><circle cx="46" cy="46" r="5" fill="currentColor"/></svg>
-      <div><h3>Free shipping over $75</h3><p>Packed in our kitchen and shipped anywhere in Canada in 2 to 5 business days. Under $75, shipping is $9.99.</p></div>
+      <div><h3>Free shipping over $75</h3><p>Shipped anywhere in Canada in 2 to 5 business days. Under $75, shipping is $9.99.</p></div>
       <span class="ship-cta">Shop the spice box</span></a>`);
     fill('#dishes-grid', AJ.dishes.filter((d) => ['pepper-chicken', 'mutton-biryani', 'eral-masala', 'idiyappam', 'nandu-masala', 'chicken-65', 'kothu-parotta', 'veg-meals'].includes(d.id)).map((d) => card(d, { cls: 'dish', desc: false })).join(''));
     fill('#feasts-grid', AJ.feasts.map((d) => card(d, { cls: 'feast' })).join(''));

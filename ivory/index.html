@@ -8,7 +8,7 @@
 <meta name="description" content="Design concept for Anjappar Chettinad Canada: order Chettinad food for pickup or delivery in the GTA, and shop Chettinad masalas, pickles and sweets shipped across Canada.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&family=Hind+Madurai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Hind+Madurai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../shared/concept.css">
 <link rel="stylesheet" href="../shared/home.css">
 <link rel="stylesheet" href="../shared/cart.css">
@@ -16,32 +16,92 @@
 :root {
   --bg: #f7f1e6; --surface: #efe6d6; --ink: #2a1a12; --muted: #5f4b3e;
   --accent: #7a1424; --accent-ink: #ffffff; --accent-hover: #631020; --focus: #0d4a52;
-  --brass: #94661c; --peacock: #0d4a52;
+  --peacock: #0d4a52; --line: #e0d3bf;
   --card-bg: #fffbf4; --card-ink: #2a1a12; --card-muted: #6a5546; --price: #7a1424; --heat: #b5371f;
-  --radius: 0px; --btn-radius: 0px; --gap: 22px; --sec-gap: 80px; --margin: 24px;
-  --font-display: 'Bodoni Moda', 'Didot', serif; --display-weight: 600; --display-track: -0.01em;
+  --radius: 0px; --btn-radius: 0px; --gap: 24px; --sec-gap: 88px; --margin: 24px;
+  --font-display: 'Young Serif', Georgia, serif; --display-weight: 400; --display-track: -0.01em;
   --font-text: 'Hind Madurai', system-ui, sans-serif;
   --bar-bg: #fffbf4; --bar-ink: #2a1a12; --service-bg: #0d4a52; --service-ink: #f3ece0;
   --field-line: #cdbfa8; --field-bg: #fffbf4; --placeholder: #7a6656; --tab-line: #cdbfa8;
   --story-bg: #0d4a52; --story-ink: #f3ece0; --form-bg: #fffbf4; --form-ink: #2a1a12;
-  --foot-bg: #0b3a40; --foot-ink: #eef2ee; --flag-bg: #0d4a52; --flag-ink: #ffffff; --ctrl-bg: rgba(20,10,6,.45);
-  --done-bg: #efe6d6; --alt-hover: rgba(122,20,36,.08); --open: #2f8a4c;
+  --foot-bg: #0b3a40; --foot-ink: #eef2ee; --flag-bg: #0d4a52; --flag-ink: #ffffff; --ctrl-bg: rgba(20,10,6,.5);
+  --done-bg: #efe6d6; --alt-hover: rgba(122,20,36,.08); --open: #2f8a4c; --panel-bg: #fffbf4;
 }
 .ta { font-family: 'Hind Madurai', sans-serif; }
-.topbar { box-shadow: 0 1px 0 #e4d8c4; }
+.topbar { box-shadow: 0 1px 0 var(--line); }
 .logo b { color: var(--accent); }
 .mainnav a:hover { color: var(--accent); }
-.slider { background: #fffbf4; color: var(--ink); }
 .slide h1, .slide h2 { color: var(--ink); }
 .slide .btn.alt { color: var(--accent); }
-.card-name { font-family: var(--font-display); font-weight: 600; }
-.cat-name { font-family: var(--font-display); font-size: 1.1875rem; }
-.story h2, .story dd { color: #f3ece0; }
-.story .txt { gap: 18px; }
-.ship-tile { --ship-bg: #7a1424; --ship-ink: #fff; }
-.foot .brand b { color: #fff; }
 .price { color: var(--price); }
+.foot .brand b { color: #fff; }
+
+/* department-store layout: centred section titles */
+.sec-head { flex-direction: column; align-items: center; text-align: center; }
+.sec-head p { margin-inline: auto; }
+
+/* offers row: picture left, words right */
+.promo { min-height: 160px; justify-content: center; padding: 18px 18px 18px calc(44% + 18px); color: var(--ink); background: var(--card-bg); }
+.promo img { width: 44%; right: auto; }
+.promo::after { display: none; }
+.promo h2 { font-size: 1.375rem; }
+.promo p { font-size: .9375rem; }
+
+/* categories as wide tiles */
+.cats { grid-template-columns: repeat(3, 1fr); }
+.cat { grid-template-columns: 112px 1fr; grid-template-rows: 1fr 1fr; column-gap: 18px; background: var(--card-bg); padding: 12px; }
+.cat-media { grid-row: 1 / span 2; margin: 0; aspect-ratio: 1; }
+.cat-name { align-self: end; font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; }
+.cat-note { align-self: start; }
+
+/* pantry: three columns, first product featured large */
+#best { grid-template-columns: repeat(3, 1fr); }
+#best .card:first-child { grid-column: span 2; grid-row: span 2; }
+#best .card:first-child .card-media { aspect-ratio: auto; flex: 1 1 0; min-height: 0; }
+#best .card:first-child .card-media img { position: absolute; inset: 0; }
+#best .card:first-child .card-foot { margin-top: 0; }
+#best .card:first-child .card-name { font-size: 1.75rem; }
+.card-name { font-family: var(--font-display); font-weight: 400; }
 .card:hover { box-shadow: 0 12px 30px rgba(42,26,18,.12); }
+.ship-tile { --ship-bg: #7a1424; --ship-ink: #fff; }
+
+/* restaurant as a printed menu list in two columns */
+#dishes-grid { grid-template-columns: 1fr 1fr; gap: 0 56px; }
+#dishes-grid .card { flex-direction: row; align-items: center; gap: 18px; background: none; border-bottom: 1px solid var(--line); padding: 16px 0; overflow: visible; }
+#dishes-grid .card:hover { transform: none; box-shadow: none; }
+#dishes-grid .card-media { width: 104px; flex: none; aspect-ratio: 1; }
+#dishes-grid .card-body { padding: 0; display: grid; grid-template-columns: 1fr auto; column-gap: 16px; align-items: center; }
+#dishes-grid .card-body > :not(.card-foot) { grid-column: 1; }
+#dishes-grid .card-foot { grid-column: 2; grid-row: 1 / span 3; flex-direction: column; align-items: flex-end; gap: 8px; margin: 0; padding: 0; }
+#dishes-grid .card-name { font-size: 1.25rem; }
+
+/* story: words first, picture on the right */
+.story { grid-template-columns: 1fr 1.1fr; }
+.story figure { order: 2; }
+.story h2, .story dd { color: #f3ece0; }
+
+@media (max-width: 1180px) {
+  .cats { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 860px) {
+  .promo { min-height: 120px; }
+  .cats { grid-template-columns: 1fr; gap: 10px; }
+  .cat { grid-template-columns: 72px 1fr; }
+  .cat-note { display: block; }
+  #best { grid-template-columns: 1fr 1fr; }
+  #best .card:first-child { grid-row: auto; }
+  #best .card:first-child .card-media { flex: none; aspect-ratio: 16/10; }
+  #best .card:first-child .card-desc { display: block; }
+  #best .ship-tile { display: none; }
+  #dishes-grid { grid-template-columns: 1fr; }
+  #dishes-grid .card-media { width: 80px; }
+  #dishes-grid .card { align-items: flex-start; }
+  #dishes-grid .card-body { grid-template-columns: 1fr; }
+  #dishes-grid .card-foot { grid-column: 1; grid-row: auto; flex-direction: row; justify-content: space-between; align-items: center; padding-top: 8px; }
+  #dishes-grid .add, #dishes-grid .stepper { width: auto; }
+  .story { grid-template-columns: 1fr; }
+  .story figure { order: 0; }
+}
 
 </style>
 </head>
@@ -71,20 +131,20 @@
 <div class="wrap layout" id="top">
 <main class="content">
   <p data-search-note role="status"></p>
-  <div class="hero">
+  <div class="hero hero-wide">
     <section class="slider" data-slider aria-roledescription="carousel" aria-label="Highlights">
       <div class="slide" data-title="Chettinad food since 1964">
         <div class="copy">
-          <h1>Chettinad food since 1964, now in the GTA</h1>
-          <p>Pepper chicken, mutton biryani and banana leaf meals from our three kitchens. Order for pickup or delivery tonight.</p>
+          <h1>Chettinad food since 1964</h1>
+          <p>Pepper chicken, mutton biryani and banana leaf meals from Scarborough, Mississauga and Brampton. Order for pickup or delivery.</p>
           <div class="acts"><a class="btn" href="#dishes">Order food</a><a class="btn alt" href="#visit">Book a table</a></div>
         </div>
         <div class="pic"><img src="../img/hero-chicken.jpg" alt="" width="1344" height="756" fetchpriority="high"></div>
       </div>
       <div class="slide" data-title="Masalas shipped across Canada">
         <div class="copy">
-          <h2>Our masalas, shipped across Canada</h2>
-          <p>The spice blends our cooks grind every morning, packed for your kitchen. Free shipping over $75.</p>
+          <h2>Chettinad masalas, shipped across Canada</h2>
+          <p>Masalas, pickles and sweets for your kitchen. Free shipping on orders over $75.</p>
           <div class="acts"><a class="btn" href="#shop">Shop the pantry</a><a class="btn alt" href="#shop">See gift boxes</a></div>
         </div>
         <div class="pic"><img src="../img/p-gift-box.jpg" alt="" width="1344" height="756" loading="lazy"></div>
@@ -92,18 +152,20 @@
       <div class="slide" data-title="Catering for 20 to 500 guests">
         <div class="copy">
           <h2>Catering for 20 to 500 guests</h2>
-          <p>Weddings, poojas and office lunches served on the leaf, with our cooks on site.</p>
+          <p>Weddings, poojas and office events. Send the date and guest count for a menu and quote.</p>
           <div class="acts"><a class="btn" href="#catering">Plan catering</a><a class="btn alt" href="#feasts">Party trays</a></div>
         </div>
         <div class="pic"><img src="../img/meals.jpg" alt="" width="1344" height="756" loading="lazy"></div>
       </div>
       <div class="ctrl"><button type="button" data-prev aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dots"></div><button type="button" data-next aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     </section>
-    <div class="promos">
-      <a class="promo" href="#feasts"><img src="../img/mutton-sukka.jpg" alt="" width="672" height="378" loading="lazy"><h2>Family feast for 4</h2><p>Pepper chicken, biryani, chicken 65 and more · <span class="price-tag">$89.95</span></p></a>
-      <a class="promo" href="#shop"><img src="../img/p-gift-box.jpg" alt="" width="672" height="378" loading="lazy"><h2>Chettinad spice box</h2><p>Seven masalas in a steel box · <span class="price-tag">$59.00</span></p></a>
-    </div>
   </div>
+
+  <section class="promo-row" aria-label="Offers">
+    <a class="promo" href="#feasts"><img src="../img/mutton-sukka.jpg" alt="" width="672" height="378" loading="lazy"><h2>Family feast for 4</h2><p>Pepper chicken, biryani, chicken 65 and more · <span class="price-tag">$89.95</span></p></a>
+    <a class="promo" href="#shop"><img src="../img/p-gift-box.jpg" alt="" width="672" height="378" loading="lazy"><h2>Chettinad spice box</h2><p>Seven masalas in a steel box · <span class="price-tag">$59.00</span></p></a>
+    <a class="promo" href="#catering"><img src="../img/meals.jpg" alt="" width="672" height="378" loading="lazy"><h2>Catering</h2><p>Weddings, poojas and office events, 20 to 500 guests</p></a>
+  </section>
 
   <section class="sec" aria-labelledby="cats-h">
     <div class="sec-head"><div><h2 id="cats-h">Shop by category</h2></div></div>
@@ -112,7 +174,7 @@
 
   <section class="sec" id="shop" aria-labelledby="shop-h">
     <div class="sec-head">
-      <div><h2 id="shop-h">The Chettinad pantry</h2><p>Masalas, pickles and sweets from our kitchen, shipped across Canada in 2 to 5 business days.</p></div>
+      <div><h2 id="shop-h">The Chettinad pantry</h2><p>Masalas, pickles and sweets, shipped across Canada in 2 to 5 business days.</p></div>
       <div class="tabs" role="group" aria-label="Filter the pantry">
         <button type="button" data-filter="All" aria-pressed="true">All</button><button type="button" data-filter="Masalas" aria-pressed="false">Masalas</button><button type="button" data-filter="Pickles" aria-pressed="false">Pickles</button><button type="button" data-filter="Sweets and snacks" aria-pressed="false">Sweets and snacks</button><button type="button" data-filter="Ready to cook" aria-pressed="false">Ready to cook</button><button type="button" data-filter="Gift boxes" aria-pressed="false">Gift boxes</button>
       </div>
@@ -120,11 +182,9 @@
     <div class="grid" id="best"></div>
   </section>
 
-  <div class="band" aria-hidden="true"></div>
-
   <section class="sec" id="dishes" aria-labelledby="dishes-h">
     <div class="sec-head">
-      <div><h2 id="dishes-h">Order from the restaurant</h2><p><span data-status>Open today</span>. Pickup in about 25 minutes, or delivery within 8 km of a branch.</p></div>
+      <div><h2 id="dishes-h">Order from the restaurant</h2><p><span data-status>Open today</span>. Pickup or delivery from your nearest branch.</p></div>
       <label class="toggle"><input type="checkbox" data-veg-only> Vegetarian only</label>
     </div>
     <div class="grid" id="dishes-grid"></div>
@@ -136,15 +196,13 @@
     <div class="grid three" id="feasts-grid"></div>
   </section>
 
-  <div class="band" aria-hidden="true"></div>
-
   <section class="sec" aria-labelledby="story-h">
     <div class="story">
       <figure><img src="../assets/chettinad-mansion-colors.jpg" alt="Inside a Chettinad mansion in Karaikudi" width="1200" height="800" loading="lazy"><figcaption>A Chettinad mansion, Karaikudi</figcaption></figure>
       <div class="txt">
         <h2 id="story-h">Since 1964</h2>
-        <p>Anjappar opened in Chennai in 1964 to cook the food of Chettinad, the merchant towns around Karaikudi. The same recipes now cook in Asia, Europe, the United States and the GTA, and the spice blends are still roasted and ground every morning.</p>
-        <dl class="facts"><div><dt>First kitchen</dt><dd>Chennai, 1964</dd></div><div><dt>Recipes from</dt><dd>Karaikudi</dd></div><div><dt>In the GTA</dt><dd>3 branches</dd></div><div><dt>Pantry</dt><dd>Ships Canada-wide</dd></div></dl>
+        <p>Anjappar opened in Chennai in 1964, serving the food of Chettinad, the region around Karaikudi in Tamil Nadu. It now has restaurants in India and abroad, including three in the Greater Toronto Area.</p>
+        <dl class="facts"><div><dt>First kitchen</dt><dd>Chennai, 1964</dd></div><div><dt>Cuisine</dt><dd>Chettinad</dd></div><div><dt>In the GTA</dt><dd>3 branches</dd></div><div><dt>Pantry</dt><dd>Ships Canada-wide</dd></div></dl>
       </div>
     </div>
   </section>
@@ -153,7 +211,7 @@
     <div class="sec-head"><div><h2 id="visit-h">Visit, book or cater</h2><p>Three branches, open every day. Book a table or tell us about your event.</p></div></div>
     <div class="visit-grid" id="branch-grid"></div>
     <div class="forms">
-      <form class="form" data-concept="Thank you. In the live site this request goes straight to the branch, and they confirm by text within the hour.">
+      <form class="form" data-concept="Thank you. In the live site this request goes to the branch, and they confirm by text.">
         <h3>Book a table</h3><p>Groups of up to 20. Larger groups, use catering.</p>
         <div class="fields">
           <label>Name<input name="name" autocomplete="name" required></label>
@@ -166,7 +224,7 @@
         <button class="btn" type="submit">Request the table</button>
         <p class="form-done" role="status" hidden></p>
       </form>
-      <form class="form" id="catering" data-concept="Thank you. In the live site our catering team replies within one working day with a menu and a quote.">
+      <form class="form" id="catering" data-concept="Thank you. In the live site the catering team replies with a menu and a quote.">
         <h3>Catering enquiry</h3><p>Weddings, poojas, birthdays and office lunches, 20 to 500 guests.</p>
         <div class="fields">
           <label>Name<input name="cname" autocomplete="name" required></label>
