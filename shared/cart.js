@@ -6,6 +6,7 @@ window.AJCart = (function () {
   function load() {
     try { state = JSON.parse(localStorage.getItem(key)) || null; } catch (e) { state = null; }
     if (!state || !Array.isArray(state.items)) state = { items: [], branch: 'scarborough', mode: 'pickup', slot: '' };
+    state.items = state.items.filter((i) => AJ.byId(i.id));
   }
   function save() { try { localStorage.setItem(key, JSON.stringify(state)); } catch (e) {} emit(); }
   function count() { return state.items.reduce((a, i) => a + i.qty, 0); }
@@ -15,8 +16,9 @@ window.AJCart = (function () {
     const shopSub = state.items.reduce((a, i) => a + (AJ.byId(i.id).kind === 'shop' ? AJ.byId(i.id).price * i.qty : 0), 0);
     const fee = food && state.mode === 'delivery' && sub > 0 ? DELIVERY_FEE : 0;
     const ship = shopSub > 0 && shopSub < 75 ? 9.99 : 0;
-    const tax = (sub + fee + ship) * HST;
-    return { sub, fee, ship, shopSub, food, tax, total: sub + fee + ship + tax };
+    const off = AJ.takeout && sub >= AJ.takeout.min ? sub * AJ.takeout.rate : 0;
+    const tax = (sub - off + fee + ship) * HST;
+    return { sub, off, fee, ship, shopSub, food, tax, total: sub - off + fee + ship + tax };
   }
   function emit() {
     document.querySelectorAll('[data-cart-count]').forEach((el) => { el.textContent = count(); });
@@ -41,8 +43,8 @@ window.AJCart = (function () {
     const slots = AJ.slots();
     const items = state.items.map((i) => {
       const d = AJ.byId(i.id);
-      return `<li class="aj-line">
-        <img src="${imgBase}${d.img}.jpg" alt="" width="64" height="64" loading="lazy">
+      return `<li class="aj-line${d.img ? '' : ' no-img'}">
+        ${d.img ? `<img src="${imgBase}${d.img}.jpg" alt="" width="64" height="64" loading="lazy">` : ''}
         <div class="aj-line-main"><span class="aj-line-name">${d.name}${d.size ? ' · ' + d.size : ''}</span><span class="aj-line-price">${AJ.money(d.price * i.qty)}</span>
           <div class="aj-qty" role="group" aria-label="Quantity of ${d.name}">
             <button type="button" data-q="${i.id}" data-d="-1" aria-label="One less ${d.name}">−</button>
@@ -54,20 +56,22 @@ window.AJCart = (function () {
       <ul class="aj-lines">${items}</ul>
       ${t.food ? `<div class="aj-form">
         <label>Branch<select data-f="branch">${AJ.branches.map((x) => `<option value="${x.id}"${x.id === state.branch ? ' selected' : ''}>${x.name}, ${x.street}</option>`).join('')}</select></label>
-        <fieldset class="aj-mode"><legend>How you get it</legend>
+        ${AJ.takeout ? '' : `<fieldset class="aj-mode"><legend>How you get it</legend>
           <label><input type="radio" name="aj-mode" value="pickup"${state.mode === 'pickup' ? ' checked' : ''}> Pickup at ${b.name}</label>
           <label><input type="radio" name="aj-mode" value="delivery"${state.mode === 'delivery' ? ' checked' : ''}> Delivery, within 8 km</label>
-        </fieldset>
+        </fieldset>`}
         <label>${state.mode === 'pickup' ? 'Pickup time' : 'Delivery time'}<select data-f="slot">${slots.map((s) => `<option value="${s.v}"${s.v === state.slot ? ' selected' : ''}>${s.t}</option>`).join('')}</select></label>
       </div>` : ''}
       ${t.shopSub ? `<p class="aj-ship-note">Shop items ship across Canada in 2 to 5 business days${t.ship ? ', free over $75' : ', free shipping on this order'}.</p>` : ''}
       <dl class="aj-totals">
         <div><dt>Subtotal</dt><dd>${AJ.money(t.sub)}</dd></div>
+        ${t.off ? `<div><dt>Takeout offer, 20% off</dt><dd>−${AJ.money(t.off)}</dd></div>` : ''}
         ${t.fee ? `<div><dt>Delivery</dt><dd>${AJ.money(t.fee)}</dd></div>` : ''}
         ${t.shopSub ? `<div><dt>Shipping</dt><dd>${t.ship ? AJ.money(t.ship) : 'Free'}</dd></div>` : ''}
         <div><dt>HST 13%</dt><dd>${AJ.money(t.tax)}</dd></div>
         <div class="aj-total"><dt>Total</dt><dd>${AJ.money(t.total)} CAD</dd></div>
       </dl>
+      ${AJ.takeout ? `<p class="aj-ship-note">${t.off ? '' : `Add ${AJ.money(AJ.takeout.min - t.sub)} more for 20% off takeout. `}For delivery, find us on DoorDash, Uber Eats and SkipTheDishes.</p>` : ''}
       <button type="button" class="aj-pay">How checkout would work</button>
       <p class="aj-pay-note" hidden>This is a design concept. Checkout is not connected, so no payment or order is submitted. Your selections remain in this browser.</p>`
       : `<p class="aj-empty">Nothing on your leaf yet. Pick a dish from the menu and it lands here.</p>`;

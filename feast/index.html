@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Anjappar Canada · Option 7, Feast Table (design concept)</title>
+<meta name="description" content="Design concept for Anjappar Canada: Chettinad restaurant menu, takeout and catering in Scarborough, Mississauga and Brampton.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arima:wght@500;700&family=Hind+Madurai:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/concept.css">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/cart.css">
+<style>
+:root {
+  --bg: #ffffff; --surface: #f1f5ec; --ink: #16210f; --muted: #52604a; --accent: #c4122f; --accent-2: #a30d25; --accent-ink: #fff;
+  --radius: 14px; --btn-r: 999px; --field: #ffffff; --pad: clamp(18px, 3.2vw, 48px);
+  --font-display: 'Arima', Georgia, serif; --font-text: 'Hind Madurai', system-ui, sans-serif;
+}
+html { scroll-padding-top: 76px; }
+h1, h2, h3 { font-weight: 700; }
+.head { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 28px; padding: 12px var(--pad); background: #fff; }
+.logo img { width: 160px; height: auto; }
+.head nav { display: flex; gap: 26px; margin-left: auto; }
+.head nav a { text-decoration: none; font-weight: 600; padding: 10px 0; }
+.head .btn { min-height: 46px; }
+.intro { display: flex; justify-content: space-between; align-items: end; gap: 12px 40px; flex-wrap: wrap; padding: 10px var(--pad) 24px; }
+.intro h1 { font-size: clamp(2.25rem, 1.2rem + 3.6vw, 4.5rem); }
+.intro p { max-width: 34ch; }
+
+/* one photo, eight tiles: together they make the whole table; on a phone they restack two by two */
+.table { display: grid; grid-template-columns: repeat(4, 1fr); aspect-ratio: 16 / 9; width: 100%; }
+.seat { position: relative; border: 0; padding: 0; background: #1d5a22 url(../img/table.jpg) no-repeat; background-size: 400.2% 200.2%; }
+.s0 { background-position: 0 0; } .s1 { background-position: 33.333% 0; } .s2 { background-position: 66.667% 0; } .s3 { background-position: 100% 0; }
+.s4 { background-position: 0 100%; } .s5 { background-position: 33.333% 100%; } .s6 { background-position: 66.667% 100%; } .s7 { background-position: 100% 100%; }
+.tag { position: absolute; left: 50%; bottom: 3%; transform: translateX(-50%); white-space: nowrap; padding: 9px 16px; border-radius: 999px; background: #fff; color: var(--ink); font-weight: 600; font-size: clamp(.875rem, .6rem + .5vw, 1.0625rem); transition: transform 180ms cubic-bezier(.23,1,.32,1), background-color 180ms ease, color 180ms ease; }
+.tag b { margin-left: 6px; }
+.seat:active .tag { transform: translateX(-50%) scale(.95); }
+.seat.on .tag { background: var(--accent); color: #fff; }
+.seat:focus-visible { outline-offset: -6px; outline-color: #fff; }
+@media (hover: hover) and (pointer: fine) { .seat:hover .tag { background: var(--ink); color: #fff; } .seat.on:hover .tag { background: var(--accent-2); } }
+
+.offers { display: grid; grid-template-columns: repeat(3, 1fr); }
+.offers > * { display: grid; gap: 4px; align-content: center; text-align: left; text-decoration: none; border: 0; padding: 26px var(--pad); color: #16210f; }
+.offers b { font-family: var(--font-display); font-size: clamp(1.375rem, 1rem + 1.1vw, 2rem); line-height: 1.1; }
+.offers > :nth-child(1) { background: #f6b81c; } .offers > :nth-child(2) { background: #ffd874; } .offers > :nth-child(3) { background: #cfe39a; }
+
+.wall-h { font-size: clamp(2.25rem, 1.4rem + 2.6vw, 3.75rem); padding: 48px var(--pad) 20px; }
+.wall { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: clamp(150px, 14.5vw, 240px); grid-auto-flow: dense; }
+.tile { position: relative; overflow: hidden; border: 0; padding: 0; text-align: left; background: #1c4d23; color: #fff; }
+.tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 500ms cubic-bezier(.23,1,.32,1); }
+.t-name { position: absolute; left: 12px; bottom: 12px; padding: 6px 14px 5px; border-radius: 999px; background: #fff; color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: 1.1875rem; line-height: 1.25; }
+.big .t-name { font-size: clamp(1.5rem, 1rem + 1.4vw, 2.25rem); padding-inline: 20px; }
+.big { grid-column: span 2; grid-row: span 2; } .wide { grid-column: span 2; } .tall { grid-row: span 2; }
+.c1 { background: #f6b81c; } .c2 { background: #a9c65b; } .c3 { background: #b4471c; }
+.c1 .t-name, .c2 .t-name, .c3 .t-name { background: none; padding: 0; left: 18px; bottom: 16px; font-size: clamp(1.375rem, .9rem + 1.2vw, 2rem); color: #16210f; }
+.c3 .t-name { color: #fff; }
+.tile:focus-visible { outline-offset: -5px; outline-color: #fff; z-index: 1; }
+@media (hover: hover) and (pointer: fine) { .tile:hover img { transform: scale(1.04); } }
+
+.cater { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px 56px; align-items: start; padding: 52px var(--pad); background: #12381a; color: #fff; --tab: #25552d; --accent: #f6b81c; --accent-2: #ffc93d; --accent-ink: #16210f; --field: #f1f5ec; --field-ink: #16210f; }
+.cater h2 { font-size: clamp(2.25rem, 1.4rem + 2.6vw, 3.75rem); margin-bottom: 8px; }
+.cater .tabs { margin-top: 18px; }
+.cform h3 { font-size: 1.75rem; padding-top: 12px; }
+.about { display: grid; grid-template-columns: 1.2fr 1fr; background: #f6b81c; }
+.about img { width: 100%; height: 100%; max-height: 440px; object-fit: cover; }
+.about div { padding: 40px var(--pad); align-self: center; }
+.about h2 { font-size: clamp(2rem, 1.2rem + 2vw, 3rem); margin-bottom: 12px; }
+.branch-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+.branch { padding: 40px var(--pad); background: #e4efcf; } .branch:nth-child(2) { background: #cfe39a; } .branch:nth-child(3) { background: #b9d67a; }
+
+.sheet { width: min(1100px, 94vw); height: min(820px, 88dvh); max-width: none; max-height: none; padding: 0; border: 0; border-radius: 20px; overflow: hidden; background: #fff; color: var(--ink); }
+.sheet[open] { display: flex; opacity: 1; transform: none; transition: opacity 220ms ease, transform 260ms cubic-bezier(.23,1,.32,1); }
+@starting-style { .sheet[open] { opacity: 0; transform: translateY(24px) scale(.98); } }
+.sheet::backdrop { background: rgba(14, 26, 10, .7); }
+.sheet-pic { flex: 0 0 38%; } .sheet-pic[hidden] { display: none; }
+.sheet-pic img { width: 100%; height: 100%; object-fit: cover; }
+.sheet-body { flex: 1; overflow-y: auto; padding: 0 32px 28px; overscroll-behavior: contain; }
+.sheet-top { position: sticky; top: 0; background: #fff; display: flex; justify-content: space-between; align-items: center; padding: 22px 0 12px; }
+.sheet-top h2 { font-size: 2.25rem; } .sheet-top .btn { min-height: 44px; }
+
+@media (max-width: 900px) {
+  .head { gap: 4px 14px; flex-wrap: wrap; padding-bottom: 4px; } .head .btn { margin-left: auto; min-height: 44px; } .logo img { width: 128px; }
+  .head nav { order: 3; width: 100%; margin: 0; }
+  .table { grid-template-columns: 1fr 1fr; aspect-ratio: auto; } .seat { aspect-ratio: 8 / 9; }
+  .tag { font-size: .8125rem; padding: 7px 11px; } .tag b { margin-left: 3px; }
+  .offers, .cater, .about, .branch-grid { grid-template-columns: minmax(0, 1fr); }
+  .offers > * { padding-block: 18px; }
+  .wall { grid-template-columns: 1fr 1fr; grid-auto-rows: 40vw; }
+  .big { grid-column: span 2; grid-row: span 2; } .tall { grid-row: auto; } .wide { grid-column: auto; }
+  .last { grid-column: span 2; }
+  .t-name { font-size: 1rem; left: 8px; bottom: 8px; }
+  .sheet[open] { flex-direction: column; } .sheet-pic { flex: 0 0 24%; min-height: 0; } .sheet-body { padding: 0 18px 20px; }
+  .about img { height: 220px; }
+}
+.tile[data-open="Desserts"] img { object-position: 50% 0; }
+</style>
+</head>
+<body class="t-feast">
+<div class="concept-bar"><span>Design concept 7. Menu, prices and hours are from your current website.</span><nav aria-label="Concept options"><a href="../">All options</a><a href="../ivory/">4</a><a href="../teak/">5</a><a href="../market/">6</a><a href="../feast/" aria-current="page">7</a><a href="../split/">8</a><a href="../plate/">9</a></nav></div>
+<header class="head" id="top">
+  <a href="#top" class="logo"><img src="../img/logo-red.png" alt="Anjappar South Indian Cuisine" width="400" height="110"></a>
+  <nav aria-label="Main"><a href="#menu">Menu</a><a href="#catering">Catering</a><a href="#visit">Branches</a></nav>
+  <button type="button" class="btn" data-cart-open>Order <span data-cart-count>0</span></button>
+</header>
+<main>
+  <section class="intro"><h1>Chettinad food since 1964</h1><p>Tap any dish on the table to add it to your order. <b data-status></b>.</p></section>
+  <section class="table" aria-label="Dishes on the table"><button type="button" class="seat s0" data-id="mutton-chukka-biriyani-boneless" data-name="Mutton Biriyani"><span class="tag"></span></button><button type="button" class="seat s1" data-id="paper-dosa" data-name="Paper Dosa"><span class="tag"></span></button><button type="button" class="seat s2" data-id="pepper-chicken-fry-chicken-milagu-varuval" data-name="Pepper Chicken Fry"><span class="tag"></span></button><button type="button" class="seat s3" data-id="crab-roast-nandu-varuval" data-name="Crab Roast"><span class="tag"></span></button><button type="button" class="seat s4" data-id="prawn-fry-eral-varuval" data-name="Prawn Fry"><span class="tag"></span></button><button type="button" class="seat s5" data-id="chicken-65" data-name="Chicken 65"><span class="tag"></span></button><button type="button" class="seat s6" data-id="parotta" data-name="Parotta"><span class="tag"></span></button><button type="button" class="seat s7" data-id="idlies-3-pieces" data-name="Idli, 3 pieces"><span class="tag"></span></button></section>
+  <section class="offers" aria-label="Offers">
+    <a href="#menu"><b>20% off takeout</b><span>On your whole bill when the order is $50 or more before tax.</span></a>
+    <button type="button" data-open="Biriyani"><b>Buy 3 biriyanis, 4th free</b><span>Dine-in only. The lowest priced one is free.</span></button>
+    <button type="button" data-open="Meals"><b>Buy 3 thalis, 4th free</b><span>Dine-in only. The lowest priced one is free.</span></button>
+  </section>
+  <section id="menu" aria-labelledby="menu-h"><h2 id="menu-h" class="wall-h">The menu</h2><div class="wall"><button type="button" class="tile big" data-open="Biriyani"><img src="../img/biryani.jpg" alt="" loading="lazy"><span class="t-name">Biriyani</span></button><button type="button" class="tile wide" data-open="Starters"><img src="../img/chicken65.jpg" alt="" loading="lazy"><span class="t-name">Starters</span></button><button type="button" class="tile tall" data-open="Chicken"><img src="../img/hero-chicken.jpg" alt="" loading="lazy"><span class="t-name">Chicken</span></button><button type="button" class="tile " data-open="Egg"><img src="../img/close-egg.jpg" alt="" loading="lazy"><span class="t-name">Egg</span></button><button type="button" class="tile wide" data-open="Mutton"><img src="../img/mutton-sukka.jpg" alt="" loading="lazy"><span class="t-name">Mutton</span></button><button type="button" class="tile c2" data-open="Uttappam"><span class="t-name">Uttappam</span></button><button type="button" class="tile big" data-open="Seafood"><img src="../img/prawn.jpg" alt="" loading="lazy"><span class="t-name">Seafood</span></button><button type="button" class="tile " data-open="Vegetarian"><img src="../img/sig-kathirikkai.jpg" alt="" loading="lazy"><span class="t-name">Vegetarian</span></button><button type="button" class="tile c3" data-open="Soups"><span class="t-name">Soups</span></button><button type="button" class="tile big" data-open="Dosa"><img src="../img/close-dosa.jpg" alt="" loading="lazy"><span class="t-name">Dosa</span></button><button type="button" class="tile " data-open="Rice and noodles"><img src="../img/sig-prawn-noodles.jpg" alt="" loading="lazy"><span class="t-name">Rice and noodles</span></button><button type="button" class="tile " data-open="Idli and vadai"><img src="../img/table-idli.jpg" alt="" loading="lazy"><span class="t-name">Idli and vadai</span></button><button type="button" class="tile big" data-open="Meals"><img src="../img/meals.jpg" alt="" loading="lazy"><span class="t-name">Meals</span></button><button type="button" class="tile wide" data-open="Kothu parotta"><img src="../img/kothu.jpg" alt="" loading="lazy"><span class="t-name">Kothu parotta</span></button><button type="button" class="tile tall" data-open="Breads"><img src="../img/close-parotta.jpg" alt="" loading="lazy"><span class="t-name">Breads</span></button><button type="button" class="tile " data-open="Desserts"><img src="../img/payasam.jpg" alt="" loading="lazy"><span class="t-name">Desserts</span></button><button type="button" class="tile c2" data-open="Kids"><span class="t-name">Kids</span></button><button type="button" class="tile " data-open="Drinks"><img src="../img/coffee.jpg" alt="" loading="lazy"><span class="t-name">Drinks</span></button><button type="button" class="tile c1 last" data-open="Bar"><span class="t-name">Bar</span></button></div></section>
+  <section class="cater" id="catering" aria-labelledby="cater-h">
+    <div class="cater-list">
+      <h2 id="cater-h">Catering</h2>
+      <p>Small, medium and large trays, and thali meals for 20, 25 or 30 people.</p>
+      <div class="tabs" id="tray-tabs" role="group" aria-label="Catering sections"></div>
+      <table class="trays" id="trays"></table>
+    </div>
+    <form class="cform" data-concept="Thank you. In the live site this goes to the branch you picked.">
+      <h3>Ask about catering</h3>
+      <div class="fields">
+        <label>Name<input name="cname" autocomplete="name" required></label>
+        <label>Phone or email<input name="contact" required></label>
+        <label>Date<input name="edate" type="date" required></label>
+        <label>People<input name="eguests" type="number" min="1" required></label>
+        <label class="full">Branch<select name="branch"><option>Scarborough</option><option>Mississauga</option><option>Brampton</option></select></label>
+        <label class="full">What would you like?<textarea name="notes"></textarea></label>
+      </div>
+      <button class="btn" type="submit">Send enquiry</button>
+      <p class="form-done" role="status" hidden></p>
+    </form>
+  </section>
+  <section class="about" id="about"><img src="../assets/chettinad-mansion-colors.jpg" alt="A painted Chettinad house" loading="lazy"><div><h2>From Chennai to Toronto</h2><p>Anjappar opened in Chennai in 1964, serving the food of Chettinad, the region around Karaikudi in Tamil Nadu. There are now more than 50 Anjappar restaurants around the world, three of them in the Greater Toronto Area.</p></div></section>
+  <section class="branches" id="visit" aria-label="Branches">
+    <div class="branch-grid" id="branch-grid"></div>
+  </section>
+</main>
+<footer class="legal"><p>Open every day. Delivery is through DoorDash, Uber Eats and SkipTheDishes. <a href="mailto:info@anjapparcanada.ca">info@anjapparcanada.ca</a> · <a href="https://www.instagram.com/anjapparcan">Instagram</a> · <a href="https://www.facebook.com/AnjapparCan">Facebook</a></p>
+  <p>Design concept by Mi Media Labs, not the live site. Menu and prices from anjapparcanada.ca, to be confirmed before launch. Most food photos are generated samples. Prices in CAD plus 13% HST. Payasam photo: <a href="https://commons.wikimedia.org/w/index.php?curid=40990418">“Paal payasam”</a> by Ross thres, CC BY-SA 4.0. Painted house photo: “Chettinad mansion colors” by Kvenkat07, CC0, via Wikimedia Commons.</p></footer>
+<dialog class="sheet" aria-labelledby="sheet-h"><div class="sheet-pic"><img alt=""></div><div class="sheet-body"><div class="sheet-top"><h2 id="sheet-h"></h2><button type="button" class="btn" data-close>Close</button></div><ul class="sheet-list"></ul></div></dialog>
+<script src="../shared/data.js"></script>
+<script src="../shared/menu.js"></script>
+<script src="../shared/cart.js"></script>
+<script src="../shared/shop.js"></script>
+<script>
+AJHome.init({ key: 'aj3-feast', imgBase: '../img/' });
+(function () {
+  function labels() { document.querySelectorAll('.seat').forEach((b) => { const d = AJ.byId(b.dataset.id), q = AJCart.qtyOf(d.id);
+    b.classList.toggle('on', q > 0); b.setAttribute('aria-label', `Add ${b.dataset.name}, ${AJ.money(d.price)}${q ? `, ${q} in your order` : ''}`);
+    b.firstElementChild.innerHTML = `${b.dataset.name} <b>${q ? q + ' added' : AJ.money(d.price)}</b>`; }); }
+  document.querySelectorAll('.seat').forEach((b) => b.addEventListener('click', () => AJCart.add(b.dataset.id, 1)));
+  document.addEventListener('aj:cart', labels); labels();
+  const sheet = document.querySelector('.sheet'), pic = sheet.querySelector('.sheet-pic');
+  document.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => {
+    const c = b.dataset.open, im = document.querySelector(`.tile[data-open="${c}"] img`);
+    sheet.querySelector('h2').textContent = c; sheet.querySelector('.sheet-list').innerHTML = AJHome.list(c);
+    pic.hidden = !im; if (im) pic.firstElementChild.src = im.src;
+    sheet.showModal(); sheet.querySelector('.sheet-body').scrollTop = 0; }));
+  sheet.addEventListener('click', (e) => { if (e.target === sheet || e.target.closest('[data-close], a[href="#visit"]')) sheet.close(); });
+})();
+</script>
+</body>
+</html>

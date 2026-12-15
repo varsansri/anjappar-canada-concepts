@@ -25,8 +25,8 @@ h1, h2, h3 { color: #f6ead6; }
 .card-name { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; }
 .cat-name { font-family: var(--font-display); font-weight: 400; font-size: 1.1875rem; color: #f6ead6; }
 .card:hover { box-shadow: 0 14px 34px rgba(0,0,0,.45); }
-.ship-tile { --ship-bg: #c9a052; --ship-ink: #18110c; }
-.ship-tile h3 { color: #18110c; }
+.offer-tile { --ship-bg: #c9a052; --ship-ink: #18110c; }
+.offer-tile h3 { color: #18110c; }
 .foot .brand b, .foot h2 { color: var(--accent); }
 
 /* restaurant first: dishes in a sideways row of tall cards */
@@ -42,14 +42,22 @@ h1, h2, h3 { color: #f6ead6; }
 .story .txt { position: relative; z-index: 1; max-width: 640px; padding: 72px 56px; }
 .story h2 { color: var(--accent); font-size: clamp(2.5rem, 1.6rem + 2.4vw, 4rem); }
 
-/* categories and pantry: tall pictures, three across */
-.cats .cat-media { aspect-ratio: 3/4; }
-#best { grid-template-columns: repeat(3, 1fr); }
-#best .card-media { aspect-ratio: 1; }
+/* menu: sections listed down the side */
+:root { --row-line: #3a2b1f; }
+.menu-title { color: var(--accent); font-size: 2rem; }
+@media (min-width: 1000px) {
+  #menu { display: grid; grid-template-columns: 220px 1fr; grid-template-rows: auto auto auto 1fr; gap: 0 56px; }
+  #menu .sec-head, #menu .menu-search { grid-column: 1 / -1; }
+  #menu-tabs { grid-row: 3 / span 2; flex-direction: column; flex-wrap: nowrap; gap: 0; }
+  #menu-tabs button { text-align: left; border: 0; border-radius: 0; border-bottom: 1px solid var(--row-line); padding: 0 12px; }
+  .menu-title { grid-column: 2; grid-row: 3; margin-top: 0; }
+  .menu-list { grid-column: 2; grid-row: 4; align-content: start; }
+}
 
 @media (max-width: 860px) {
   #dishes-grid { grid-auto-columns: 72%; }
   .story { min-height: 0; }
   .story .txt { padding: 40px 22px; }
-  #best { grid-template-columns: 1fr 1fr; }
 }
+
+:root { color-scheme: dark; }

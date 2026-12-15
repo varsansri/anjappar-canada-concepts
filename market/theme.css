@@ -5,7 +5,7 @@
   --card-bg: #ffffff; --card-ink: #142112; --card-muted: #55654f; --price: #142112; --heat: #d2461f;
   --radius: 16px; --btn-radius: 12px; --gap: 18px; --sec-gap: 56px; --margin: 24px;
   --font-display: 'Bricolage Grotesque', system-ui, sans-serif; --display-weight: 800; --display-track: -0.02em;
-  --font-text: 'Mukta Malar', system-ui, sans-serif;
+  --font-text: 'Mukta', 'Mukta Malar', system-ui, sans-serif;
   --bar-bg: #ffffff; --bar-ink: #142112; --service-bg: #1f6b2c; --service-ink: #ffffff;
   --field-line: #c3d1ba; --field-bg: #f3f6ee; --placeholder: #5d6d57; --tab-line: #c3d1ba;
   --story-bg: #1f6b2c; --story-ink: #ffffff; --form-bg: #ffffff; --form-ink: #142112;
@@ -51,5 +51,14 @@
   .slider { min-height: 460px; }
   .slide { grid-template-columns: 1fr 1.2fr; }
 }
-.ship-tile { --ship-bg: #f2b705; --ship-ink: #142112; }
+.offer-tile { --ship-bg: #f2b705; --ship-ink: #142112; }
 .mc-status { box-shadow: 0 -1px 0 #e4ecda; }
+
+/* menu as white cards, two across */
+.menu-list { gap: 12px; }
+.row { background: #fff; border: 0; border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow); }
+.trays-box { box-shadow: var(--shadow); }
+.card-media { aspect-ratio: 1; }
+:root { --row-line: #dfe7d6; }
+.offer-tile { grid-column: 1 / -1; }
+.offer-tile h3 { font-size: 1.75rem; }

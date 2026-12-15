@@ -49,3 +49,5 @@ html.aj-locked { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .aj-cart, .aj-cart::backdrop, .aj-cart.aj-closing { animation-duration: 1ms; } }
 
 .aj-ship-note { font-size: .9375rem; line-height: 1.5; margin: 0 0 20px; background: var(--surface); padding: 12px 14px; border-radius: var(--radius, 0); }
+
+.aj-line.no-img { grid-template-columns: 1fr; }

@@ -1,71 +1,60 @@
-/* Round 2: shop products, feasts, better dish photos, and the shared homepage renderer.
-   All products, sizes and prices are SAMPLES for the client to confirm. */
+/* Round 3: restaurant only. Uses the client's real menus (shared/menu.js) and renders the homepages. */
 (function () {
-  const remap = { 'chicken-65': 'chicken65', 'mutton-sukka': 'mutton-sukka', 'nandu-masala': 'crab', 'meen-kuzhambu': 'fish-curry',
-    'kothu-parotta': 'kothu', 'paal-payasam': 'payasam' };
-  AJ.menu.forEach((d) => { d.kind = d.kind || 'dish'; if (remap[d.id]) d.img = remap[d.id]; });
-
-  const shop = [
-    ['p-pepper-masala', 'Masalas', 'Pepper chicken masala', 'மிளகு கோழி மசாலா', '200 g', 8.99, 'Spice blend for Chettinad pepper chicken: black pepper, fennel and curry leaf.', true],
-    ['p-biryani-masala', 'Masalas', 'Biryani masala', 'பிரியாணி மசாலா', '200 g', 8.99, 'Whole-spice blend for chicken or mutton biryani.', true],
-    ['p-sambar-powder', 'Masalas', 'Sambar powder', 'சாம்பார் பொடி', '500 g', 10.99, 'Coriander, red chilli, toor dal and fenugreek, coarsely ground.', false],
-    ['p-idli-podi', 'Masalas', 'Idli podi with sesame', 'இட்லி பொடி', '250 g', 7.49, 'Lentil, chilli and sesame powder. Mix with sesame oil for idli and dosa.', true],
-    ['p-kuzhambu-paste', 'Ready to cook', 'Chettinad kuzhambu paste', 'செட்டிநாடு குழம்பு', '300 g', 9.99, 'Paste for Chettinad kuzhambu. Add chicken or vegetables and water.', false],
-    ['p-mango-pickle', 'Pickles', 'Cut mango pickle', 'மாங்காய் ஊறுகாய்', '300 g', 9.49, 'Raw mango pieces in sesame oil, chilli and mustard.', true],
-    ['p-mango-thokku', 'Pickles', 'Mango thokku', 'மாங்காய் தொக்கு', '300 g', 8.49, 'Grated raw mango cooked with chilli and mustard.', false],
-    ['p-athirasam', 'Sweets and snacks', 'Athirasam', 'அதிரசம்', '10 pieces', 12.99, 'Rice flour and jaggery sweet, made for festivals in Chettinad.', true],
-    ['p-murukku', 'Sweets and snacks', 'Kara murukku', 'கார முறுக்கு', '250 g', 6.99, 'Crisp rice and urad dal spirals with chilli and ajwain.', false],
-    ['p-seepu-seedai', 'Sweets and snacks', 'Seepu seedai', 'சீப்பு சீடை', '200 g', 6.99, 'Fried rice-flour rings, a Deepavali snack in Chettinad homes.', false],
-    ['p-gift-box', 'Gift boxes', 'Chettinad spice box', 'அஞ்சறைப் பெட்டி', '7 masalas', 59.0, 'A steel anjarai petti filled with seven everyday masalas.', true]
-  ].map(([id, cat, name, ta, size, price, desc, best]) => ({ id, kind: 'shop', cat, name, ta, size, price, desc, best, img: id === 'p-kuzhambu-paste' ? 'spices' : id, spice: 0, veg: true }));
-
-  const feasts = [
-    { id: 'feast-4', kind: 'feast', cat: 'Family feasts', name: 'Chettinad family feast for 4', ta: 'குடும்ப விருந்து', size: 'Serves 4', price: 89.95, img: 'mutton-sukka', spice: 3, veg: false,
-      desc: 'Pepper chicken, mutton biryani, chicken 65, four parottas with salna and paal payasam.' },
-    { id: 'veg-feast-4', kind: 'feast', cat: 'Family feasts', name: 'Vegetarian feast for 4', ta: 'சைவ விருந்து', size: 'Serves 4', price: 69.95, img: 'meals', spice: 2, veg: true,
-      desc: 'Banana leaf meals for four with poondu kuzhambu, gobi 65, two poriyal and payasam.' },
-    { id: 'biryani-tray', kind: 'feast', cat: 'Family feasts', name: 'Biryani party tray', ta: 'பிரியாணி தட்டு', size: 'Serves 10', price: 129.95, img: 'biryani', spice: 3, veg: false,
-      desc: 'Mutton biryani for ten with brinjal curry, raita and boiled eggs.' }
+  /* signature dishes, from the client's Signature page; id points at the dining menu so the price is always the same */
+  const sig = [
+    ['mutton-chukka-biriyani-boneless', 'Mutton Biriyani', 'மட்டன் பிரியாணி', 'biryani'],
+    ['pepper-chicken-fry-chicken-milagu-varuval', 'Pepper Chicken Fry', 'மிளகு கோழி வறுவல்', 'sig-pepper-chicken'],
+    ['prawn-fry-eral-varuval', 'Prawn Fry', 'இறால் வறுவல்', 'sig-prawn-fry'],
+    ['crab-roast-nandu-varuval', 'Crab Roast', 'நண்டு வறுவல்', 'sig-crab'],
+    ['garlic-chicken', 'Garlic Chicken', 'பூண்டு சிக்கன்', 'sig-garlic-chicken'],
+    ['king-fish-curry-vanjaram-kuzhambu', 'King Fish Curry', 'வஞ்சிரம் மீன் குழம்பு', 'sig-king-fish'],
+    ['ennai-kathirikkai-kuzhambu', 'Ennai Kathirikkai Kuzhambu', 'எண்ணெய் கத்தரிக்காய் குழம்பு', 'sig-kathirikkai'],
+    ['prawn-noodles', 'Prawn Noodles', 'இறால் நூடுல்ஸ்', 'sig-prawn-noodles']
   ];
-  AJ.menu.push(...shop, ...feasts);
-  AJ.shop = shop; AJ.feasts = feasts;
-  AJ.dishes = AJ.menu.filter((d) => d.kind === 'dish');
-  AJ.cats = [
-    { name: 'Masalas', img: 'p-pepper-masala', note: '4 blends' },
-    { name: 'Pickles', img: 'p-mango-pickle', note: 'Mango, thokku' },
-    { name: 'Sweets and snacks', img: 'p-murukku', note: 'Athirasam, murukku' },
-    { name: 'Ready to cook', img: 'spices', note: 'Kuzhambu paste' },
-    { name: 'Gift boxes', img: 'p-gift-box', note: 'Spice box' },
-    { name: 'Restaurant food', img: 'hero-chicken', note: 'Pickup or delivery', href: '#dishes' }
-  ];
+  AJ.menu.length = 0;
+  AJ.menu.push(...AJ_DINING.map((d) => ({ ...d, kind: 'dish', img: null })));
+  AJ.signature = sig.map(([id, name, ta, img]) => { const d = AJ.byId(id); d.img = img; return { ...d, short: name, ta }; });
+  AJ.byId('ennai-kathirikkai-kuzhambu').desc = AJ.signature[6].desc = 'Indian eggplant sauteed and cooked with South Indian spices';
+  AJ.catNames = ['Biriyani', 'Starters', 'Chicken', 'Mutton', 'Seafood', 'Vegetarian', 'Egg', 'Meals', 'Dosa', 'Uttappam', 'Idli and vadai', 'Kothu parotta', 'Breads', 'Rice and noodles', 'Soups', 'Kids', 'Desserts', 'Drinks', 'Bar'];
+  AJ.cats = [['Biriyani', 'biryani'], ['Chicken', 'hero-chicken'], ['Mutton', 'mutton-sukka'], ['Seafood', 'prawn'], ['Vegetarian', 'sig-kathirikkai'], ['Meals', 'meals']]
+    .map(([name, img]) => ({ name, img, note: AJ.menu.filter((d) => d.cat === name).length + ' on the menu' }));
+  const phones = { scarborough: '416-265-2695', mississauga: '905-272-2232', brampton: '905-450-7575' };
+  const near = { scarborough: 'Eglinton and Markham', mississauga: 'Hurontario and Rathburn', brampton: 'Steeles and Highway 10' };
+  AJ.branches.forEach((b) => { b.phone = phones[b.id]; b.near = near[b.id]; });
+  /* the client's takeout offer; delivery is through their partners, so the cart is pickup only */
+  AJ.takeout = { min: 50, rate: 0.2 };
 })();
 
 window.AJHome = (function () {
   let img = '../img/';
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const vegMark = (d) => `<span class="vm ${d.veg ? 'veg' : 'nonveg'}" role="img" aria-label="${d.veg ? 'Vegetarian' : 'Non-vegetarian'}"></span>`;
-  const heat = (d) => d.spice ? `<span class="heat" role="img" aria-label="Spice ${d.spice} of 5">${'<i class="on"></i>'.repeat(d.spice)}${'<i></i>'.repeat(5 - d.spice)}</span>` : '';
+  const vegMark = (d) => d.veg === null ? '' : `<span class="vm ${d.veg ? 'veg' : 'nonveg'}" role="img" aria-label="${d.veg ? 'Vegetarian' : 'Non-vegetarian'}"></span>`;
+  const price = (d) => d.price === null ? '<span class="price ask">Special</span>' : `<span class="price">${AJ.money(d.price)}</span>`;
   function stepper(d) {
+    if (d.cat === 'Bar') return '';
+    if (d.price === null) return '<a class="lnk" href="#visit">Call for price</a>';
     const q = AJCart.qtyOf(d.id);
     return q ? `<div class="stepper" role="group" aria-label="Quantity of ${esc(d.name)}">
         <button type="button" data-step="${d.id}" data-d="-1" aria-label="One less ${esc(d.name)}">−</button><output>${q}</output>
         <button type="button" data-step="${d.id}" data-d="1" aria-label="One more ${esc(d.name)}">+</button></div>`
-      : `<button type="button" class="add" data-step="${d.id}" data-d="1" aria-label="Add ${esc(d.name)}, ${AJ.money(d.price)}">Add to cart</button>`;
+      : `<button type="button" class="add" data-step="${d.id}" data-d="1" aria-label="Add ${esc(d.name)}, ${AJ.money(d.price)}">Add</button>`;
   }
-  function card(d, opts) {
-    const o = opts || {};
-    return `<article class="card ${o.cls || ''}" data-id="${d.id}" data-cat="${esc(d.cat)}" data-veg="${d.veg}" data-spice="${d.spice}" data-name="${esc((d.name + ' ' + d.ta + ' ' + d.cat).toLowerCase())}">
-      <div class="card-media"><img src="${img}${d.img}.jpg" alt="${esc(d.name)}" width="672" height="378" loading="lazy" decoding="async">${d.best && o.badge !== false ? '<span class="flag">Bestseller</span>' : ''}</div>
+  const slot = (d) => `<span class="step-slot" data-slot="${d.id}">${stepper(d)}</span>`;
+  function card(d) {
+    return `<article class="card dish">
+      <div class="card-media"><img src="${img}${d.img}.jpg" alt="${esc(d.short)}" width="600" height="600" loading="lazy" decoding="async"></div>
       <div class="card-body">
-        <h3 class="card-name">${esc(d.name)}</h3>
+        <h3 class="card-name">${esc(d.short)}</h3>
         <p class="card-ta ta" lang="ta">${d.ta}</p>
-        <p class="card-meta">${vegMark(d)}<span>${d.size || (d.kind === 'dish' ? d.cat : '')}</span>${heat(d)}</p>
-        ${o.desc === false ? '' : `<p class="card-desc">${esc(d.desc)}</p>`}
-        <div class="card-foot"><span class="price">${AJ.money(d.price)}</span><span class="step-slot" data-slot="${d.id}">${stepper(d)}</span></div>
+        <p class="card-desc">${vegMark(d)} ${esc(d.desc)}</p>
+        <div class="card-foot">${price(d)}${slot(d)}</div>
       </div></article>`;
   }
+  const row = (d) => `<li class="row">
+      <div class="row-main"><h4>${vegMark(d)}<span>${esc(d.name)}</span></h4>${d.desc ? `<p>${esc(d.desc)}</p>` : ''}</div>
+      ${price(d)}${slot(d)}</li>`;
   function refreshSteppers() {
-    document.querySelectorAll('[data-slot]').forEach((s) => { const d = AJ.byId(s.dataset.slot); const html = stepper(d); if (s.innerHTML !== html) s.innerHTML = html; });
+    document.querySelectorAll('[data-slot]').forEach((s) => { const h = stepper(AJ.byId(s.dataset.slot)); if (s.innerHTML !== h) s.innerHTML = h; });
   }
   function fill(sel, html) { const el = document.querySelector(sel); if (el) el.innerHTML = html; }
 
@@ -73,21 +62,47 @@ window.AJHome = (function () {
     const st = AJ.status();
     return AJ.branches.map((b) => `<article class="branch">
       <h3>${b.name}</h3>
-      <p class="addr">${b.street}<br>${b.city}</p>
+      <p class="addr">${b.street}<br>${b.city}<br><span class="near">${b.near}</span></p>
       <p class="now ${st.open ? 'open' : ''}">${st.text}</p>
-      <div class="branch-acts"><button type="button" class="btn-sm" data-order-branch="${b.id}">Order from ${b.name}</button><a class="lnk" href="${b.map}" target="_blank" rel="noopener">Directions</a></div>
+      <dl class="hrs">${AJ.hoursRows.map(([d, h]) => `<div><dt>${d}</dt><dd>${h}</dd></div>`).join('')}</dl>
+      <div class="branch-acts"><a class="btn-sm" href="tel:+1${b.phone.replace(/-/g, '')}">Call ${b.phone}</a><a class="lnk" href="${b.map}" target="_blank" rel="noopener">Directions</a></div>
     </article>`).join('');
+  }
+
+  /* full menu: one category at a time, or every match while searching */
+  let cat = 'Biriyani', query = '', vegOnly = false;
+  function drawMenu() {
+    const q = query.trim().toLowerCase();
+    let list = AJ.menu.filter((d) => (q ? (d.name + ' ' + d.cat + ' ' + d.desc).toLowerCase().includes(q.replace(/biryani/g, 'biriyani')) : d.cat === cat));
+    if (vegOnly) list = list.filter((d) => d.veg !== false);
+    const none = q ? `Nothing on the menu matches “${esc(query.trim())}”.` : `No vegetarian dishes under ${cat}. Try Vegetarian, Dosa or Starters.`;
+    fill('#menu-list', list.length ? list.map(row).join('') : `<li class="row-none">${none}</li>`);
+    fill('#menu-title', q ? `${list.length} result${list.length === 1 ? '' : 's'} for “${esc(query.trim())}”` : cat);
+    document.querySelectorAll('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', !q && b.dataset.filter === cat));
+    const note = document.querySelector('[data-search-note]');
+    if (note) note.innerHTML = q ? `${list.length} result${list.length === 1 ? '' : 's'} for “${esc(query.trim())}”. <a href="#menu">See them in the menu</a>` : '';
+  }
+  function setCat(c) { cat = c; query = ''; document.querySelectorAll('[data-search]').forEach((i) => { i.value = ''; }); drawMenu(); }
+
+  function catering() {
+    const tabs = document.querySelector('#tray-tabs'); if (!tabs) return;
+    tabs.innerHTML = AJ_CATERING.map((c, i) => `<button type="button" data-tray="${i}" aria-pressed="${i === 1}">${c.name}</button>`).join('');
+    const draw = (i) => { const c = AJ_CATERING[i];
+      fill('#trays', `<thead><tr><th scope="col">${c.name}</th>${c.sizes.map((s) => `<th scope="col">${s}</th>`).join('')}</tr></thead><tbody>${c.rows.map((r) => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map((p) => `<td>$${p}</td>`).join('')}</tr>`).join('')}</tbody>`); };
+    tabs.addEventListener('click', (e) => { const b = e.target.closest('[data-tray]'); if (!b) return;
+      tabs.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); draw(+b.dataset.tray); });
+    draw(1);
   }
 
   function slider(root) {
     const slides = [...root.querySelectorAll('.slide')], dots = root.querySelector('.dots');
     let i = 0, t;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (dots) dots.innerHTML = slides.map((s, k) => `<button type="button" aria-label="Show slide ${k + 1}: ${esc(s.dataset.title || '')}"></button>`).join('');
+    dots.innerHTML = slides.map((s, k) => `<button type="button" aria-label="Show slide ${k + 1}: ${esc(s.dataset.title || '')}"></button>`).join('');
     function go(n) {
       i = (n + slides.length) % slides.length;
       slides.forEach((s, k) => { s.classList.toggle('on', k === i); s.setAttribute('aria-hidden', k !== i); s.inert = k !== i; });
-      if (dots) [...dots.children].forEach((b, k) => b.setAttribute('aria-current', k === i));
+      [...dots.children].forEach((b, k) => b.setAttribute('aria-current', k === i));
     }
     function auto() { clearInterval(t); if (!reduce) t = setInterval(() => go(i + 1), 6500); }
     root.addEventListener('click', (e) => {
@@ -100,56 +115,32 @@ window.AJHome = (function () {
     go(0); auto();
   }
 
-  function forms() {
-    document.querySelectorAll('form[data-concept]').forEach((f) => f.addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (!f.reportValidity()) return;
-      const out = f.querySelector('.form-done') || f.parentElement.querySelector('.form-done'); out.hidden = false;
-      out.textContent = f.dataset.concept;
-    }));
-  }
-
-  function search() {
-    const inp = document.querySelector('[data-search]'); if (!inp) return;
-    const note = document.querySelector('[data-search-note]');
-    inp.addEventListener('input', () => {
-      const q = inp.value.trim().toLowerCase(); let n = 0;
-      document.querySelectorAll('.card[data-name]').forEach((c) => { const hit = !q || c.dataset.name.includes(q); c.hidden = !hit; if (hit && q) n++; });
-      if (note) note.textContent = q ? (n ? `${n} match${n === 1 ? '' : 'es'} for “${inp.value.trim()}”` : `Nothing matches “${inp.value.trim()}”. Try biryani, masala or pickle.`) : '';
-    });
-  }
-
   function init(opts) {
-    img = (opts && opts.imgBase) || img;
+    img = opts.imgBase || img; cat = opts.start || cat;
     AJCart.init({ key: opts.key, imgBase: img });
-    fill('#cats', AJ.cats.map((c) => `<a class="cat" href="${c.href || '#shop'}" data-cat-link="${esc(c.name)}"><span class="cat-media"><img src="${img}${c.img}.jpg" alt="" width="400" height="300" loading="lazy"></span><span class="cat-name">${c.name}</span><span class="cat-note">${c.note}</span></a>`).join(''));
-    fill('#best', AJ.shop.map((d) => card(d)).join('') + `<a class="card ship-tile" href="#shop" data-filter-go="Gift boxes">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 20h32v24H6zM38 28h10l8 9v7H38z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="16" cy="46" r="5" fill="currentColor"/><circle cx="46" cy="46" r="5" fill="currentColor"/></svg>
-      <div><h3>Free shipping over $75</h3><p>Shipped anywhere in Canada in 2 to 5 business days. Under $75, shipping is $9.99.</p></div>
-      <span class="ship-cta">Shop the spice box</span></a>`);
-    fill('#dishes-grid', AJ.dishes.filter((d) => ['pepper-chicken', 'mutton-biryani', 'eral-masala', 'idiyappam', 'nandu-masala', 'chicken-65', 'kothu-parotta', 'veg-meals'].includes(d.id)).map((d) => card(d, { cls: 'dish', desc: false })).join(''));
-    fill('#feasts-grid', AJ.feasts.map((d) => card(d, { cls: 'feast' })).join(''));
+    fill('#cats', AJ.cats.map((c) => `<a class="cat" href="#menu" data-cat-link="${esc(c.name)}"><span class="cat-media"><img src="${img}${c.img}.jpg" alt="" width="400" height="300" loading="lazy"></span><span class="cat-name">${c.name}</span><span class="cat-note">${c.note}</span></a>`).join(''));
+    fill('#dishes-grid', AJ.signature.map(card).join('') + `<a class="card offer-tile" href="#menu"><h3>20% off takeout</h3><p>On your whole bill when the order is $50 or more before tax.</p><span class="offer-cta">See the full menu</span></a>`);
+    fill('#menu-tabs', AJ.catNames.map((c) => `<button type="button" data-filter="${c}" aria-pressed="false">${c}</button>`).join(''));
     fill('#branch-grid', branches());
+    drawMenu(); catering();
     document.addEventListener('click', (e) => {
       const s = e.target.closest('[data-step]');
       if (s) { const id = s.dataset.step, d = +s.dataset.d, q = AJCart.qtyOf(id); if (q === 0 && d > 0) AJCart.add(id, 1); else AJCart.setQty(id, q + d); }
-      const ob = e.target.closest('[data-order-branch]');
-      if (ob) { AJCart.state.branch = ob.dataset.orderBranch; AJCart.setQty('__none__', 0); document.getElementById('dishes').scrollIntoView({ behavior: 'smooth' }); }
-      const fg = e.target.closest('[data-filter-go]');
-      if (fg) { const tab = document.querySelector(`[data-filter="${fg.dataset.filterGo}"]`); if (tab) tab.click(); }
-      const cl = e.target.closest('[data-cat-link]');
-      if (cl && cl.getAttribute('href') === '#shop') { const tab = document.querySelector(`[data-filter="${cl.dataset.catLink}"]`); if (tab) tab.click(); }
+      const f = e.target.closest('[data-filter]'); if (f) setCat(f.dataset.filter);
+      const cl = e.target.closest('[data-cat-link]'); if (cl) setCat(cl.dataset.catLink);
     });
+    document.querySelectorAll('[data-search]').forEach((inp) => {
+      inp.addEventListener('input', () => { query = inp.value; document.querySelectorAll('[data-search]').forEach((o) => { if (o !== inp) o.value = inp.value; }); drawMenu(); });
+      inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') document.getElementById('menu').scrollIntoView(); });
+    });
+    const v = document.querySelector('[data-veg-only]'); if (v) v.addEventListener('change', () => { vegOnly = v.checked; drawMenu(); });
     document.addEventListener('aj:cart', refreshSteppers);
-    // shop tabs
-    document.querySelectorAll('[data-filter]').forEach((b) => b.addEventListener('click', () => {
-      document.querySelectorAll('[data-filter]').forEach((x) => x.setAttribute('aria-pressed', x === b));
-      const f = b.dataset.filter;
-      document.querySelectorAll('#best .card').forEach((c) => { c.hidden = f !== 'All' && c.dataset.cat !== f; });
-    }));
     document.querySelectorAll('[data-slider]').forEach(slider);
-    forms(); search();
+    document.querySelectorAll('form[data-concept]').forEach((f) => f.addEventListener('submit', (e) => {
+      e.preventDefault(); const out = f.querySelector('.form-done'); out.hidden = false; out.textContent = f.dataset.concept;
+    }));
     const st = AJ.status(); document.querySelectorAll('[data-status]').forEach((el) => { el.textContent = st.text; el.classList.toggle('open', st.open); });
   }
-  return { init, card };
+  const list = (c) => AJ.menu.filter((d) => d.cat === c).map(row).join('');
+  return { init, row, list, stepper, slot, esc };
 })();
